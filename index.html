@@ -26,7 +26,12 @@ h2{font-size:24px;margin-bottom:10px}
 .sub{font-size:18px;line-height:1.4;color:var(--soft);margin-top:6px}
 .row{display:grid;gap:8px}
 #dist{grid-template-columns:repeat(5,1fr)}
-#cats{grid-template-columns:1fr 1fr}
+#cats,#lists{grid-template-columns:1fr 1fr}
+#lists:not(:empty){margin-bottom:8px}#lists .pick{overflow-wrap:anywhere}
+#listBox{margin-bottom:10px}#listSum{font-size:18px;font-weight:600;padding:12px 0;cursor:pointer}
+#bigsign{flex:1;min-height:0;display:none;align-items:center;justify-content:center;text-align:center;margin:calc(16px + var(--t)) 16px 16px;padding:20px;border:5px solid var(--white);border-radius:28px;overflow:hidden;font-size:clamp(44px,14vmin,110px)}
+#alert.nophoto{background:var(--brown)}#alert.nophoto #photo,#alert.nophoto #name{display:none}#alert.nophoto #bigsign{display:flex}
+#note{font-size:17px;line-height:1.3;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pick{min-height:56px;border:2px solid var(--soft);border-radius:12px;background:none;font-size:19px;font-weight:600;padding:6px}
 .pick[aria-pressed=true]{background:var(--white);color:var(--deep);border-color:var(--white)}
 .act{display:block;width:100%;min-height:64px;border:0;border-radius:14px;background:var(--go);color:var(--deep);font-size:23px;font-weight:700;text-align:center;text-decoration:none;padding:14px}
@@ -35,7 +40,21 @@ h2{font-size:24px;margin-bottom:10px}
 #saved a{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;text-decoration:none;padding:8px 0;font-size:18px;font-weight:600}
 #saved img{width:84px;height:64px;object-fit:cover;border-radius:8px;background:var(--deep)}
 #saved small{display:block;font-weight:400;font-size:16px;color:var(--soft)}
-#drive{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+#drive{position:fixed;inset:0;min-height:0;display:flex;flex-direction:column;gap:12px}
+#drive{padding:0 0 calc(12px + var(--b))}#drive>#stop{width:auto;min-height:50px;margin:0 calc(14px + var(--r)) 0 calc(14px + var(--l));padding:8px}
+#hero{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;border:0;padding:0;background:var(--brown);text-align:left}
+#heroPic{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
+#hero.plain{justify-content:center;padding-top:var(--t)}#hero.plain #heroPic{display:none}#hero.plain #heroCap{border:0}#hero.plain #heroName{font-size:clamp(44px,14vmin,90px)}
+#heroCap{flex:none;border-top:5px solid var(--white);padding:12px calc(16px + var(--r)) 0 calc(16px + var(--l))}
+#heroWhen{font-size:17px;font-weight:600;color:var(--soft)}
+#heroName{font-size:clamp(32px,9vmin,56px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#heroWhere{font-size:22px;font-weight:600;color:var(--go)}
+#heroCredit{display:block;font-size:11px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#next{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 calc(14px + var(--r)) 0 calc(14px + var(--l))}#next:empty{display:none}
+#next button{min-width:0;border:0;padding:0;background:none;text-align:left}
+#next img,#next i{display:flex;align-items:center;justify-content:center;width:100%;height:76px;object-fit:cover;border-radius:10px;background:var(--deep);font-style:normal;font-size:14px;text-align:center}
+#next b{display:block;font-size:19px;margin-top:3px}#next span{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#drive #sign{margin:calc(16px + var(--t)) 16px 0}
 #sign{flex:1;border:5px solid var(--white);border-radius:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;gap:14px;min-height:0}
 #sign .big{font-size:clamp(44px,13vmin,96px)}
 #sign p{font-size:21px;color:var(--soft);line-height:1.35}
@@ -52,34 +71,42 @@ h2{font-size:24px;margin-bottom:10px}
  #cap{grid-template-columns:1fr minmax(230px,34%);align-items:center;gap:6px 18px;padding-top:10px;padding-bottom:calc(8px + var(--b))}
  #credit{grid-column:1/-1}
  #cap .big{font-size:34px}
- #drive{flex-direction:row}#drive .act{width:120px}
+ #drive{display:grid;grid-template-columns:1fr 210px;grid-template-rows:1fr auto;gap:8px 12px}
+ #hero,#drive #sign{grid-area:1/1/3/2}#drive #sign{margin-bottom:0}#next{grid-area:1/2;grid-template-columns:1fr;align-content:start;padding:calc(10px + var(--t)) calc(14px + var(--r)) 0 0;overflow:hidden}
+ #next img,#next i{height:52px}#next b{font-size:16px;margin:0}#drive>#stop{grid-area:2/2;margin-left:0}#heroName{font-size:30px}#heroCap{padding-top:6px}#heroWhen{display:none}
 }
 </style>
 </head>
 <body>
 <main id="setup" class="screen"><div>
  <header><h1>Up Ahead</h1><p class="sub">See a photo when something worth stopping for is coming up.</p></header>
- <section><h2>Tell me when it's within (miles)</h2><div id="dist" class="row"></div></section>
- <section><h2>Show me</h2><div id="cats" class="row"></div></section>
+ <section><h2>Tell me when it's within this many miles of driving</h2><div id="dist" class="row"></div></section>
+ <section><h2>Show me</h2><div id="cats" class="row"></div><p class="sub" id="flMsg" role="status" hidden></p></section>
  <p id="msg" role="status" hidden></p>
  <div class="row">
   <button class="act" id="start">Start driving</button>
   <button class="act alt" id="near">Show the closest one now</button>
  </div>
+ <section><h2>My Google Maps places</h2><details id="listBox" hidden><summary id="listSum"></summary><div id="lists" class="row"></div></details>
+  <button class="act alt" id="add">Add from Google Maps</button>
+  <input type="file" id="file" accept=".zip,.csv,.json" multiple hidden>
+  <p class="sub" id="favMsg" role="status" hidden></p></section>
  <section id="savedBox" hidden><h2>Places you were shown</h2><div id="saved"></div>
   <button class="act alt" id="clear" style="margin-top:12px">Clear this list</button></section>
- <p class="sub" style="font-size:14px">Places © OpenStreetMap contributors. Photos from Wikimedia Commons. Check that a place is open before you go.</p>
+ <p class="sub" style="font-size:14px">Places © OpenStreetMap contributors. Florida parks from the University of Florida GeoPlan Center. Photos from Wikimedia Commons. Driving distances from OSRM. Check that a place is open before you go.</p>
 </div></main>
 
 <main id="drive" class="screen" hidden>
  <div id="sign"><div class="big" id="state">Looking ahead</div><p id="detail" role="status"></p></div>
+ <button id="hero" hidden><img id="heroPic" alt=""><div id="heroCap"><span id="heroWhen"></span><div class="big" id="heroName"></div><div id="heroWhere"></div><small id="heroCredit"></small></div></button>
+ <div id="next" hidden></div>
  <button class="act alt" id="stop">Stop</button>
 </main>
 
 <section id="alert" hidden aria-label="Place coming up">
- <img id="photo" alt="">
+ <img id="photo" alt=""><div id="bigsign" class="big"></div>
  <div id="cap">
-  <div><div class="big" id="name"></div><div id="where"></div></div>
+  <div><div class="big" id="name"></div><div id="where"></div><div id="note"></div></div>
   <div id="btns"><a class="act" id="go">Directions</a><button class="act alt" id="close">Close</button></div>
   <div id="credit"></div>
  </div>
@@ -88,13 +115,15 @@ h2{font-size:24px;margin-bottom:10px}
 <script>
 'use strict';
 const $=id=>document.getElementById(id), MI=1609.344;
-const CATS={hike:'Hikes',waterfall:'Waterfalls',view:'Viewpoints',historic:'Historic sites'};
-const ONE={hike:'Hike',waterfall:'Waterfall',view:'Viewpoint',historic:'Historic site'};
+const CATS={hike:'Hikes',waterfall:'Waterfalls',view:'Viewpoints',historic:'Historic sites',park:'Parks & beaches',local:'Neighborhood parks',attr:'Attractions'};
+const ONE={hike:'Hike',waterfall:'Waterfall',view:'Viewpoint',historic:'Historic site',park:'Park',local:'Park',attr:'Attraction',fav:'Saved place'};
 const SERVERS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
-const GAP=120000, SHOW_FOR=60000;
+const GAP=120000, SHOW_FOR=60000, LOOK=20, MOVE=10; // miles: how far to look, how far to drive before loading more
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let set=load('ua-set',{dist:5,cats:Object.keys(CATS)}), saved=load('ua-saved',[]);
+let set=load('ua-set',{dist:5,cats:Object.keys(CATS),v:3});if(set.v!==3){set.cats=[...new Set([...set.cats,'park','attr','local'])];set.v=3;store('ua-set',set)}
+let saved=load('ua-saved',[]);
+let lists=load('ua-lists',[]), favs=[]; // lists: [{name,on,items:[[name,lat,lon,note,url]]}]
 
 /* ---------- settings ---------- */
 function drawSettings(){
@@ -103,15 +132,101 @@ function drawSettings(){
   set.cats=set.cats.includes(k)?set.cats.filter(c=>c!==k):[...set.cats,k]})));
 }
 function pick(t,on,fn){const b=document.createElement('button');b.className='pick';b.textContent=t;b.setAttribute('aria-pressed',on);
- b.onclick=()=>{fn();store('ua-set',set);places.clear();fetchedAt=null;drawSettings()};return b}
+ b.onclick=()=>{fn();store('ua-set',set);drawSettings()};return b}
+const candidates=()=>[...favs,...floridaNear(),...[...places.values()].filter(p=>set.cats.includes(p.cat))];
+const usable=p=>!p.seen&&(p.photo!==null||p.named);
 function drawSaved(){
  $('savedBox').hidden=!saved.length;
  $('saved').replaceChildren(...saved.map(s=>{const a=document.createElement('a');a.href=mapLink(s);
-  const i=new Image();i.src=s.img;i.alt='';i.loading='lazy';const d=document.createElement('div');d.textContent=s.name;
-  const m=document.createElement('small');m.textContent=ONE[s.cat]+' · Directions';d.append(m);a.append(i,d);return a}));
+  const i=new Image();if(s.img)i.src=s.img;i.alt='';i.loading='lazy';const d=document.createElement('div');d.textContent=s.name;
+  const m=document.createElement('small');m.textContent=ONE[s.cat]+(s.url?' · Google Maps':' · Directions');d.append(m);a.append(i,d);return a}));
 }
-const mapLink=p=>`https://maps.apple.com/?daddr=${p.lat},${p.lon}`;
+// saved places open Google's own link: the point decoded from it can be a little off, the link never is
+const mapLink=p=>/^https?:/.test(p.url||'')?p.url:`https://maps.apple.com/?daddr=${p.lat},${p.lon}`;
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+
+/* ---------- Google Maps places ---------- */
+function useFavs(){
+ const old=new Map(favs.map(f=>[f.id,f])),m=new Map();
+ for(const l of lists)if(l.on)for(const[name,lat,lon,note,url]of l.items){const id=`${name}|${lat.toFixed(3)}|${lon.toFixed(3)}`;
+  if(!m.has(id))m.set(id,old.get(id)||{id,name,lat,lon,note,url,cat:'fav',named:true,tags:{},score:5,seen:false,photo:undefined})}
+ favs=[...m.values()];
+}
+function drawLists(){
+ $('listBox').hidden=!lists.length;$('listSum').textContent=`${favs.length.toLocaleString('en-US')} places on, from ${lists.filter(l=>l.on).length} of ${lists.length} lists`;
+ $('lists').replaceChildren(...[...lists].sort((a,b)=>b.items.length-a.items.length).map(l=>pick(`${l.name} (${l.items.length})`,l.on,()=>{l.on=!l.on;store('ua-lists',lists);useFavs();drawLists()})));
+ $('add').textContent=lists.length?'Add or update from Google Maps':'Add from Google Maps';
+}
+// Google's links hold a feature id whose first half is an S2 cell, which is a position on the globe.
+const IJ=[[0,1,3,2],[0,2,3,1],[3,2,0,1],[3,1,0,2]],TURN=[1,0,0,3];
+function cellToPoint(hex){
+ const id=BigInt(hex);if(id===0n)return null;const face=Number(id>>61n);if(face>5)return null;
+ let o=face&1,i=0,j=0;
+ for(let k=29;k>=0;k--){const pos=Number(id>>BigInt(2*k+1)&3n),ij=IJ[o][pos];i=i*2+(ij>>1);j=j*2+(ij&1);o^=TURN[pos]}
+ const uv=n=>{const a=(n+.5)/2**30;return a>=.5?(4*a*a-1)/3:(1-4*(1-a)*(1-a))/3},u=uv(i),v=uv(j);
+ const[x,y,z]=[[1,u,v],[-u,1,v],[-u,-v,1],[-1,-v,-u],[v,-1,-u],[v,u,-1]][face];
+ return{lat:Math.atan2(z,Math.hypot(x,y))*180/Math.PI,lon:Math.atan2(y,x)*180/Math.PI};
+}
+function fromLink(url){
+ let u=url;try{u=decodeURIComponent(url)}catch{}
+ let m=u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||u.match(/(?:search\/|[?&]q=|[?&]query=|[?&]ll=|place\/)(-?\d+\.\d+),\s*\+?(-?\d+\.\d+)/);
+ if(m)return{lat:+m[1],lon:+m[2]};
+ m=u.match(/(0x[0-9a-f]{12,16}):0x[0-9a-f]+/i);
+ return m?cellToPoint(m[1]):null;
+}
+function csvRows(t){const rows=[[]];let c='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===','){rows.at(-1).push(c);c=''}
+  else if(ch==='\n'){rows.at(-1).push(c.replace(/\r$/,''));c='';rows.push([])}else c+=ch}
+ rows.at(-1).push(c);return rows}
+const okPoint=p=>p&&isFinite(p.lat)&&isFinite(p.lon)&&(Math.abs(p.lat)>.01||Math.abs(p.lon)>.01);
+function readList(file,text){
+ const name=file.split('/').pop().replace(/\.(csv|json)$/i,''),items=[];let missed=0;
+ const add=(n,p,note,url)=>{if(okPoint(p))items.push([n||'Saved place',+p.lat.toFixed(6),+p.lon.toFixed(6),(note||'').slice(0,200),url]);else missed++};
+ if(/\.json$/i.test(file)){
+  let j;try{j=JSON.parse(text)}catch{return null}
+  if(!Array.isArray(j?.features))return null;
+  for(const f of j.features){const q=f.properties||{},url=q.google_maps_url||q['Google Maps URL'];
+   if(!url||q.five_star_rating_published!=null)continue; // skips Home/Work labels and reviews
+   const L=q.location||q.Location||{},g=f.geometry?.coordinates||[],pt={lat:g[1],lon:g[0]};
+   add(L.name||L['Business Name']||q.Title||q.name||L.address,okPoint(pt)?pt:fromLink(url),q.Comment||q.comment,url)}
+ }else for(const row of csvRows(text.replace(/^\uFEFF/,''))){
+  const k=row.findIndex(c=>/^https?:\/\/(www\.|maps\.)?google\.[a-z.]+\/(maps|\?)|^https?:\/\/maps\.google\./i.test(c));
+  if(k>0)add(row[0].trim(),fromLink(row[k]),row[1]!==row[k]?row[1]:'',row[k])}
+ return items.length||missed?{name,items,missed}:null;
+}
+async function unzip(buf){
+ const d=new DataView(buf),b=new Uint8Array(buf),out=[];let e=b.length-22;
+ while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw Error('zip');
+ let p=d.getUint32(e+16,true);
+ for(let n=d.getUint16(e+10,true);n>0;n--){
+  const how=d.getUint16(p+10,true),size=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),at=d.getUint32(p+42,true);
+  const name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+  if(!/\.(csv|json)$/i.test(name))continue;
+  const s=at+30+d.getUint16(at+26,true)+d.getUint16(at+28,true),raw=b.slice(s,s+size);
+  out.push([name,how===0?new TextDecoder().decode(raw):await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()]);
+ }
+ return out;
+}
+const favSay=t=>{$('favMsg').textContent=t;$('favMsg').hidden=!t};
+$('add').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+ const got=[];let bad=false;favSay('Reading your places…');
+ for(const f of $('file').files){try{
+  const parts=/\.zip$/i.test(f.name)?await unzip(await f.arrayBuffer()):[[f.name,await f.text()]];
+  for(const[n,t]of parts){const l=readList(n,t);if(l)got.push(l)}}catch{bad=true}}
+ $('file').value='';
+ const n=got.reduce((a,l)=>a+l.items.length,0),miss=got.reduce((a,l)=>a+l.missed,0);
+ for(const g of got)if(g.items.length){const l={name:g.name,on:true,items:g.items},i=lists.findIndex(x=>x.name===g.name);
+  if(i<0)lists.push(l);else{l.on=lists[i].on;lists[i]=l}}
+ let kept=true;try{localStorage.setItem('ua-lists',JSON.stringify(lists))}catch{kept=false}
+ useFavs();drawLists();
+ favSay(n?`Added ${n} place${n===1?'':'s'}.`+(miss?` ${miss} had no location in Google's file, so I left ${miss===1?'it':'them'} out.`:'')+(kept?' Open the lists above to turn any off.':' This phone couldn\'t save them, so you\'ll need to add them again next time.')
+  :bad?'That file couldn\'t be opened. If it\'s a .zip, tap it in the Files app to unzip it, then add the files from the Saved folder.'
+  :'No Google Maps places in that file. Choose the .zip from Google Takeout, or a list from its Saved folder.');
+};
 
 /* ---------- geometry ---------- */
 const rad=d=>d*Math.PI/180;
@@ -120,45 +235,137 @@ function dist(a,b){const x=Math.sin(rad(b.lat-a.lat)/2),y=Math.sin(rad(b.lon-a.l
 function bearing(a,b){const y=Math.sin(rad(b.lon-a.lon))*Math.cos(rad(b.lat)),
  x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lon-a.lon));
  return(Math.atan2(y,x)*180/Math.PI+360)%360}
-const isAhead=p=>heading!=null&&Math.abs((bearing(here,p)-heading+540)%360-180)<=50;
+const isAhead=p=>heading!=null&&Math.abs((bearing(here,p)-heading+540)%360-180)<=75;
 function miles(m){const v=m/MI;return v<.15?'Right here':v<.95?`${v.toFixed(1)} miles`:`${Math.round(v)} mile${Math.round(v)===1?'':'s'}`}
 
 /* ---------- finding places ---------- */
-const places=new Map();let here=null,heading=null,speed=0,anchor=null,fetchedAt=null,fetching=null,retryAt=0;
+const places=new Map();let here=null,heading=null,speed=0,anchor=null,fetchedAt=null,fetching=null;
 async function getJSON(url,opt={},ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
  try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
-function query(c,mi){
- const la=mi/69,lo=mi/(69*Math.max(.2,Math.cos(rad(c.lat)))),f=n=>n.toFixed(3),q=[];
- const has=k=>set.cats.includes(k);
- if(has('hike'))q.push('nwr[highway=trailhead][name];out center 200;','nwr[information=trailhead][name];out center 100;','relation[route=hiking][name];out tags bb 200;');
- if(has('waterfall'))q.push('nwr[waterway=waterfall][name];out center 200;');
- if(has('view'))q.push('nwr[tourism=viewpoint][name];out center 200;');
- if(has('historic'))q.push('nwr[historic][name][wikidata][historic!~"^(milestone|boundary_stone|district|road|railway)$"];out center 300;');
- return `[out:json][timeout:25][bbox:${f(c.lat-la)},${f(c.lon-lo)},${f(c.lat+la)},${f(c.lon+lo)}];`+q.join('');
-}
-function parse(els){
+function box(c,mi){const la=mi/69,lo=mi/(69*Math.max(.2,Math.cos(rad(c.lat)))),f=n=>n.toFixed(3);
+ return`(${f(c.lat-la)},${f(c.lon-lo)},${f(c.lat+la)},${f(c.lon+lo)})`}
+function query(c){const w=box(c,LOOK),n=box(c,8),old='[historic!~"^(milestone|boundary_stone|district|road|railway)$"]';
+ return'[out:json][timeout:25];'+[
+  'nwr[highway=trailhead][name]'+w+';out center 300','nwr[information=trailhead][name]'+w+';out center 100','relation[route=hiking][name]'+w+';out tags bb 200',
+  'nwr[waterway=waterfall][name]'+w+';out center 300','nwr[tourism=viewpoint][name]'+w+';out center 300',
+  'nwr[historic][name][wikidata]'+old+n+';out center 300','nwr[historic][name][wikidata][wikipedia]'+old+w+';out center 300',
+  'nwr[leisure~"^(park|nature_reserve)$"][name][wikidata]'+w+';out center 200','nwr[boundary~"^(national_park|protected_area)$"][name][wikidata]'+w+';out center 100','nwr[natural=beach][name]'+w+';out center 100',
+  'nwr[tourism~"^(attraction|museum|zoo|aquarium|theme_park)$"][name][wikidata]'+w+';out center 200'].join(';')+';'}
+const HIKE=t=>t.highway==='trailhead'||t.information==='trailhead'||t.route==='hiking';
+function parse(els){const out=[];
  for(const e of els){
-  const t=e.tags||{},id=e.type[0]+e.id;if(!t.name||places.has(id)||t.access==='private'||t.access==='no')continue;
+  const t=e.tags||{};if(!t.name||t.access==='private'||t.access==='no')continue;
   let lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;
   if(lat==null&&e.bounds){const b=e.bounds;
    if(dist({lat:b.minlat,lon:b.minlon},{lat:b.maxlat,lon:b.maxlon})>4*MI)continue; // long trail: its middle is no use to a driver
    lat=(b.minlat+b.maxlat)/2;lon=(b.minlon+b.maxlon)/2}
   if(lat==null)continue;
-  const cat=t.waterway==='waterfall'?'waterfall':t.tourism==='viewpoint'?'view':t.highway==='trailhead'||t.information==='trailhead'||t.route==='hiking'?'hike':'historic';
-  places.set(id,{id,lat,lon,name:t.name,cat,tags:t,score:(t.wikidata||t.wikipedia?2:0)+(cat==='waterfall'?1:0),seen:false,photo:undefined});
+  const cat=t.waterway==='waterfall'?'waterfall':t.tourism==='viewpoint'?'view':HIKE(t)?'hike':t.leisure||t.boundary||t.natural?'park':t.tourism&&!t.historic?'attr':'historic';
+  const tags={};for(const k of['wikidata','wikimedia_commons'])if(t[k])tags[k]=t[k];
+  out.push([e.type[0]+e.id,+lat.toFixed(5),+lon.toFixed(5),t.name,cat,tags]);
  }
+ return out}
+function addPlaces(rows){for(const[id,lat,lon,name,cat,tags]of rows)if(!places.has(id))
+ places.set(id,{id,lat,lon,name,cat,tags,score:(tags.wikidata?2:0)+(cat==='waterfall'?1:0),seen:false,photo:undefined})}
+// The map services are free and shared: load a wide area once, keep it, and back off when one is busy.
+let waits=load('ua-waits',{}),areas=load('ua-areas',[]).filter(a=>Date.now()-a.t<7*864e5);
+const canAsk=s=>!(waits[s]?.until>Date.now());
+async function ask(s,c){
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),30000);let hold=0;
+ try{
+  const q=await fetch(s,{method:'POST',body:new URLSearchParams({data:query(c)}),signal:ac.signal}),text=await q.text();
+  if(/blocked|fair use/i.test(text.slice(0,1500))&&!/"elements"/.test(text)){hold=6*36e5;throw Error('blocked')}
+  if(q.status===429){hold=Math.max(3e5,(+q.headers.get('Retry-After')||0)*1000);throw Error('busy')}
+  if(!q.ok)throw Error('HTTP '+q.status);
+  const j=JSON.parse(text);if(j.remark&&!j.elements?.length)throw Error(j.remark);
+  delete waits[s];return parse(j.elements);
+ }catch(e){const n=(waits[s]?.n||0)+1;waits[s]={n,until:Date.now()+(hold||Math.min(18e5,6e4*2**(n-1)))};throw e}
+ finally{clearTimeout(t);store('ua-waits',waits)}
 }
 function findPlaces(){
  if(fetching)return fetching;
- const c={...here},r=set.dist+5;
- fetching=(async()=>{let err;
-  for(const s of [...SERVERS]){try{
-   const j=await getJSON(s,{method:'POST',body:new URLSearchParams({data:query(c,r)})},15000);
-   if(j.remark&&!j.elements?.length)throw Error(j.remark);
-   for(const[k,p]of places)if(dist(c,p)>40*MI)places.delete(k);
-   parse(j.elements);fetchedAt=c;SERVERS.sort(a=>a===s?-1:1);return}catch(e){err=e}}
+ const c={...here},kept=areas.find(a=>dist(a.c,c)<MOVE*MI);
+ for(const[k,p]of places)if(dist(c,p)>60*MI)places.delete(k);
+ if(kept){addPlaces(kept.rows);fetchedAt=kept.c;return Promise.resolve()}
+ fetching=(async()=>{let err=Error('waiting');
+  for(const s of[...SERVERS].filter(canAsk)){try{
+   const rows=await ask(s,c);addPlaces(rows);fetchedAt=c;
+   areas=[{c,t:Date.now(),rows},...areas].slice(0,4);store('ua-areas',areas);
+   SERVERS.sort(a=>a===s?-1:1);return}catch(e){err=e}}
   throw err})().finally(()=>{fetching=null});
  return fetching;
+}
+
+/* ---------- every public park in Florida ---------- */
+// The whole list is loaded once and kept on the phone. National parks aren't in it, so their entrances are listed here.
+const FL='https://services.arcgis.com/LBbVDC0hKPAnLRpO/arcgis/rest/services/gc_parks_dec24/FeatureServer/0/query';
+const FL_WHERE="OP_CLASS='PUBLIC' AND TYPE NOT IN ('NEIGHBORHOOD PARK / GOLF COURSE','NATURE PARK / GUN RANGE','NEIGHBORHOOD PARK / DRIVING RANGE','NEIGHBORHOOD PARK / COMMUNITY GARDEN') AND (TYPE NOT IN ('NATURE PARK / BEACH ACCESS','NATURE PARK / BOAT RAMP','NATURE PARK / DOCK - PIER','NATURE PARK / WATER ACCESS') OR NAME LIKE '%PARK%' OR NAME LIKE '%PRESERVE%' OR NAME LIKE '%SPRING%')";
+const NATIONAL=[['Everglades National Park (main entrance)',25.3954,-80.5831],['Everglades National Park (Shark Valley)',25.7566,-80.7659],['Everglades National Park (Gulf Coast)',25.8455,-81.387],['Biscayne National Park',25.4644,-80.3349],['Big Cypress National Preserve',25.85889,-81.03389],['Canaveral National Seashore (Playalinda Beach)',28.66472,-80.63917],['Castillo de San Marcos',29.89778,-81.31139],['Fort Matanzas National Monument',29.71528,-81.23917],['De Soto National Memorial',27.52389,-82.64444],['Fort Caroline National Memorial',30.38694,-81.50056],['Kingsley Plantation',30.43833,-81.43806],['Gulf Islands National Seashore (Fort Pickens)',30.327,-87.2907]];
+const LOCAL=0,PARK=1,STATE=2,TRAIL=3;
+let florida=[],flLoading=null,flHere=null,flClose=[];
+const tidy=n=>n.replace(/\s*\((MAIN|SECONDARY)?\s*ENTRANCE\)/i,'').replace(/\s*(&|AND)\s*(BOAT RAMP|BEACH ACCESS)\s*$/i,'').trim().toLowerCase()
+ .replace(/[\p{L}\p{N}'’.]+/gu,(w,i)=>i&&/^(of|the|and|at|in|on|for|de|la)$/.test(w)?w:/^[^aeiouy.]{2,3}$/.test(w)&&!/^(dr|st|jr|sr|mt|ft|rd|\d+)$/.test(w)?w.toUpperCase():w.replace(/^(mc)?./,m=>m.length>2?'Mc'+m[2].toUpperCase():m.toUpperCase()));
+function useFlorida(rows){
+ const make=(name,lat,lon,kind,i)=>({id:'f'+i,name,lat,lon,named:true,fl:kind,cat:kind===LOCAL?'local':kind===TRAIL?'hike':'park',tags:{},score:[0,2,4,2][kind],seen:false,photo:undefined});
+ florida=[...NATIONAL.map(([n,a,b],i)=>make(n,a,b,STATE,'n'+i)),...rows.map(([n,a,b,k],i)=>make(n,a,b,k,i))];flHere=null;
+}
+function floridaNear(){
+ if(!here||!florida.length)return[];
+ if(!flHere||dist(flHere,here)>MI){flHere=here;flClose=florida.filter(p=>Math.abs(p.lat-here.lat)<.35&&dist(here,p)<(LOOK+2)*MI)}
+ return flClose.filter(p=>set.cats.includes(p.cat));
+}
+const flSay=t=>{$('flMsg').textContent=t;$('flMsg').hidden=!t};
+const flDone=()=>flSay(`${florida.length.toLocaleString('en-US')} Florida parks and trailheads are on this phone.`);
+function loadFlorida(){
+ const kept=load('ua-florida',null);
+ if(kept?.rows?.length){useFlorida(kept.rows);flDone();if(Date.now()-kept.t<90*864e5)return Promise.resolve()}
+ if(flLoading)return flLoading;
+ if(!florida.length)flSay('Loading Florida\'s parks…');
+ return flLoading=(async()=>{const rows=[];
+  for(let at=0;at<40000;at+=2000){
+   const j=await getJSON(FL,{method:'POST',body:new URLSearchParams({where:FL_WHERE,outFields:'NAME,TYPE,ACRES,LAT_DD,LONG_DD',returnGeometry:'false',orderByFields:'OBJECTID',resultOffset:at,resultRecordCount:2000,f:'json'})},40000);
+   if(!j.features)throw Error('florida');
+   for(const{attributes:a}of j.features){const n=(a.NAME||'').trim();if(!n||!(a.LAT_DD>24&&a.LAT_DD<31.2&&a.LONG_DD<-79))continue;
+    const k=a.TYPE==='STATE PARK ENTRANCES'||/STATE PARK/.test(n)?STATE:/TRAIL/.test(a.TYPE)?TRAIL:/^NATURE|HISTORICAL/.test(a.TYPE)||a.ACRES>=40?PARK:LOCAL;
+    rows.push([tidy(n),+a.LAT_DD.toFixed(5),+a.LONG_DD.toFixed(5),k])}
+   if(j.features.length<2000&&!j.exceededTransferLimit)break;
+  }
+  useFlorida(rows);store('ua-florida',{t:Date.now(),rows});flDone();
+ })().catch(()=>{if(!florida.length){useFlorida([]);flSay('Florida\'s park list didn\'t load. It will try again next time you open this page.')}}).finally(()=>{flLoading=null});
+}
+const plainName=p=>p.name.replace(/\s*\(.*?\)/g,'').replace(/"/g,'');
+async function searchPhoto(q){
+ const j=await getJSON(`${COMMONS}&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=${enc(q)}`);
+ const c=(j.query?.pages||[]).sort((a,b)=>a.index-b.index).map(g=>({g,ph:toPhoto(g,false)})).filter(x=>x.ph);
+ return(c.find(x=>!/sign|plaque|marker|map|logo|entr/i.test(x.g.title))||c[0])?.ph||null;
+}
+const sameSpot=(a,b)=>{const n=p=>plainName(p).toLowerCase().replace(/[^a-z0-9]/g,'');return n(a)===n(b)&&dist(a,b)<(/state park|national/i.test(a.name)?8000:1000)};
+
+/* ---------- driving distance ---------- */
+const ROUTERS=['https://routing.openstreetmap.de/routed-car/table/v1/driving/','https://router.project-osrm.org/table/v1/driving/'];
+let odo=0,routing=false,routeWait=0,routeFails=0,routeDown=false;
+// Fills p.road (meters by road) and p.mins for each place, from where the phone is now.
+async function measure(list,dir){
+ const at=odo,pt=p=>p.lon.toFixed(5)+','+p.lat.toFixed(5),coords=[here,...list].map(pt).join(';');let err;
+ for(const s of[...ROUTERS])for(const b of dir==null?[null]:[dir,null]){
+  try{
+   const q=`${s}${coords}?sources=0&annotations=distance,duration`+(b==null?'':`&bearings=${Math.round(b)%360},60${';'.repeat(list.length)}`);
+   const j=await getJSON(q,{},10000);if(j.code!=='Ok')throw Error(j.code);
+   list.forEach((p,i)=>{const m=j.distances[0][i+1],off=j.destinations[i+1]?.distance||0;
+    // off = how far the place is from the nearest road; over a mile means you can't really drive to it
+    p.road=m==null||(off>(p.cat==='park'?2:1)*MI&&p.cat!=='fav')?Infinity:m;p.mins=m==null?null:Math.max(1,Math.round(j.durations[0][i+1]/60));p.roadAt=at;p.low=Math.min(p.low??p.road,p.road)});
+   ROUTERS.sort(a=>a===s?-1:1);routeDown=false;return}catch(e){err=e}}
+ routeDown=true;throw err;
+}
+const step=()=>Math.max(160,set.dist*MI*.08);
+// A place that is 20 miles away by road can't come into range for a while, so it isn't asked about again until it could.
+const due=p=>p.road===undefined||(p.road===Infinity?odo-p.roadAt>5*MI:odo-p.roadAt>=(upNext.includes(p)?Math.max(400,p.road*.06):Math.max(step(),(p.road-set.dist*MI)*.25)));
+function checkRoads(list){
+ const now=Date.now();if(routing||now<routeWait)return;
+ const ask=list.map(x=>x.p).filter(due);if(showing&&odo-showing.roadAt>=160&&!ask.includes(showing))ask.unshift(showing);
+ if(!ask.length)return;
+ routing=true;routeWait=now+(set.dist<1?6000:10000);
+ measure(ask.slice(0,40),speed>3?heading:null).then(()=>{routeFails=0},()=>{routeWait=Date.now()+Math.min(3e5,15000*2**routeFails++)}).finally(()=>{routing=false;tick()});
 }
 
 /* ---------- photos ---------- */
@@ -173,11 +380,21 @@ async function findPhoto(p){
  if(/^Q\d+$/.test(t.wikidata||'')){
   const j=await getJSON(`https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${t.wikidata}&property=P18&format=json&origin=*`);
   const f=j.claims?.P18?.[0]?.mainsnak?.datavalue?.value;if(f&&(r=await fileInfo(f)))return r}
- if(p.cat==='historic')return null;
- const radius={waterfall:200,view:150,hike:400}[p.cat];
+ if(/^Category:/i.test(t.wikimedia_commons||'')){
+  const j=await getJSON(`${COMMONS}&generator=categorymembers&gcmtype=file&gcmlimit=12&gcmtitle=${enc(t.wikimedia_commons)}`);
+  for(const g of j.query?.pages||[])if(r=toPhoto(g,false))return r}
+ if(p.fl!=null){ // the photo must name this park and be taken near it; only state and national parks may match by name alone
+  r=await searchPhoto(`nearcoord:10km,${p.lat},${p.lon} "${plainName(p)}"`);
+  return r||(p.fl===STATE?searchPhoto(`"${plainName(p)}" Florida`):null)}
+ if(p.cat==='fav'&&/^\d/.test(p.name))return null; // a street address
+ if(p.cat==='historic'||p.cat==='attr')return null;
+ const radius={waterfall:200,view:150,hike:400,park:300,fav:300}[p.cat];
  const j=await getJSON(`${COMMONS}&generator=geosearch&ggsnamespace=6&ggslimit=20&ggsradius=${radius}&ggscoord=${p.lat}|${p.lon}`);
  const words=p.name.toLowerCase().split(/\W+/).filter(w=>w.length>3&&!/^(trail|trailhead|falls|fall|overlook|view|point|scenic|loop|park|lookout)$/.test(w));
  const c=(j.query?.pages||[]).map(g=>({g,ph:toPhoto(g,true),hit:words.some(w=>g.title.toLowerCase().includes(w))})).filter(x=>x.ph);
+ if(p.cat==='fav'){ // a restaurant must not get a random street photo: the title has to match the name
+  const w=p.name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>2&&x!=='the'&&x!=='and'),h=w.length&&c.find(x=>w.every(v=>x.g.title.toLowerCase().includes(v)));
+  if(h){h.ph.near=false;return h.ph}return searchPhoto(`nearcoord:4km,${p.lat},${p.lon} "${plainName(p)}"`)}
  const full=p.name.toLowerCase(),best=c.find(x=>x.g.title.toLowerCase().includes(full))||c.find(x=>x.hit);if(best){best.ph.near=false;return best.ph}
  return c.sort((a,b)=>(a.g.index||0)-(b.g.index||0))[0]?.ph||null;
 }
@@ -195,43 +412,70 @@ async function getPhoto(p){
 let watch=null,showing=null,lastAlert=0,lock=null,audio=null,working=false;
 function onPos(pos){
  const c=pos.coords;if(c.accuracy>500)return;
- here={lat:c.latitude,lon:c.longitude};speed=c.speed>0?c.speed:0;
+ const was=here;here={lat:c.latitude,lon:c.longitude};if(was)odo+=dist(was,here);speed=c.speed>0?c.speed:0;
  if(!anchor)anchor=here;
  else if(dist(anchor,here)>Math.max(40,c.accuracy)){heading=bearing(anchor,here);anchor=here}
  if(c.speed>3&&c.heading!=null&&!isNaN(c.heading))heading=c.heading;
  tick();
 }
+let hero=null,upNext=[],shownAt=0;
 function tick(){
  if(!here||watch==null)return;
- const now=Date.now();
- if((!fetchedAt||dist(fetchedAt,here)>3*MI)&&!fetching&&now>retryAt)
-  findPlaces().then(tick,()=>{retryAt=Date.now()+20000;status()});
- if(showing){place();
-  const d=dist(here,showing);showing.min=Math.min(showing.min??d,d);
-  if(now-lastAlert>SHOW_FOR||d>showing.min+.3*MI)hide()}
- const max=set.dist*MI;
- const list=[...places.values()].filter(p=>!p.seen&&p.photo!==null&&isAhead(p)).map(p=>({p,d:dist(here,p)})).filter(x=>x.d<max+2*MI).sort((a,b)=>a.d-b.d);
- if(!working){const n=list.find(x=>x.p.photo===undefined&&!x.p.busy&&(x.p.wait||0)<now);
-  if(n){working=true;getPhoto(n.p).finally(()=>{working=false;tick()})}}
- if(!showing&&now-lastAlert>GAP){
-  const ok=list.filter(x=>x.p.photo&&x.d<=max&&x.d>Math.max(150,speed*12)).sort((a,b)=>b.p.score-a.p.score||a.d-b.d);
+ const now=Date.now(),max=set.dist*MI;
+ if(set.cats.length&&(!fetchedAt||dist(fetchedAt,here)>MOVE*MI)&&!fetching&&(SERVERS.some(canAsk)||areas.some(a=>dist(a.c,here)<MOVE*MI)))
+  findPlaces().then(()=>setTimeout(tick),()=>status());
+ if(showing){place();if(now-shownAt>SHOW_FOR||showing.road>showing.low+.4*MI)hide()}
+ // Before the car has moved there is no "ahead", so everything nearby counts.
+ const list=candidates().filter(p=>(p.photo!==null||p.named)&&(heading==null||isAhead(p))).map(p=>{const d=dist(here,p);return{p,d,rank:d-p.score*Math.min(1.5*MI,max/2)}}).filter(x=>x.d<LOOK*MI).sort((a,b)=>a.rank-b.rank);
+ checkRoads(list.slice(0,120));
+ const done=list.filter(x=>x.p.photo).length;
+ if(!working){const n=list.slice(0,60).find(x=>x.p.photo===undefined&&!x.p.busy&&(x.p.wait||0)<now&&x.p.road!==Infinity&&(done<8||x.d<max+2*MI&&done<40));
+  if(n){working=true;getPhoto(n.p).finally(()=>setTimeout(()=>{working=false;tick()},250))}}
+ if(!showing&&heading!=null&&now-lastAlert>GAP){
+  const ok=list.filter(x=>!x.p.seen&&x.p.photo!==undefined&&x.p.road<=max&&odo-x.p.roadAt<step()*2&&x.p.road>Math.max(150,speed*12)).sort((a,b)=>(b.p.score+(b.p.photo?3:0))-(a.p.score+(a.p.photo?3:0))||a.p.road-b.p.road);
   if(ok.length)show(ok[0].p,true);
  }
- status(list.length);
+ drawNext(list);status(list.length);
 }
+// Always keeps the nearest stop on screen as a big photo, with the next three under it.
+function drawNext(list){
+ const go=[],far=p=>p.road+(p.photo?0:p.cat==='fav'?2*MI:5*MI); // parks without a photo give way to nearby places that have one
+ for(const{p,d}of list.filter(x=>x.p.photo!==undefined&&x.p.road<Infinity&&x.p.road<x.d*3+2*MI).sort((a,b)=>far(a.p)-far(b.p)))
+  if(!go.some(o=>sameSpot(o,p)))go.push(p);
+ const best=go.find(p=>p.photo)||go[0]||null;
+ if(!hero||!go.includes(hero)||(best&&hero.road>best.road+.3*MI)||(!hero.photo&&best.photo))hero=best;
+ upNext=hero?[hero,...go.filter(p=>p!==hero).slice(0,3)]:[];
+ $('sign').hidden=!!hero;$('hero').hidden=$('next').hidden=!hero;
+ if(!hero)return;
+ if($('hero').dataset.id!==hero.id){$('hero').dataset.id=hero.id;$('hero').classList.toggle('plain',!hero.photo);
+  if(hero.photo)$('heroPic').src=hero.photo.url;$('heroName').textContent=hero.name;$('heroCredit').textContent=creditOf(hero)}
+ $('heroWhen').textContent=heading==null?'Closest to you':'Coming up';$('heroWhere').textContent=`${ONE[hero.cat]} · ${drive(hero)}`;
+ const box=$('next'),rest=upNext.slice(1),key=rest.map(p=>p.id).join();
+ if(box.dataset.key!==key){box.dataset.key=key;box.replaceChildren(...rest.map(p=>{
+  const b=document.createElement('button'),m=document.createElement('b'),n=document.createElement('span');
+  if(p.photo){const i=new Image();i.src=p.photo.url;i.alt='';b.append(i)}else{const i=document.createElement('i');i.textContent=ONE[p.cat];b.append(i)}
+  n.textContent=p.name;b.append(m,n);b.onclick=()=>show(p,false,false);return b}))}
+ rest.forEach((p,i)=>{box.children[i].querySelector('b').textContent=miles(p.road).replace(/ miles?$/,' mi')});
+}
+const creditOf=p=>p.photo?(p.photo.near?'Photo taken nearby · ':'')+p.photo.credit:'';
 function status(n=0){
- const bad=!fetchedAt&&retryAt>Date.now();
- $('state').textContent=!here?'Finding you':bad?'No connection':!fetchedAt?'Loading places':heading==null?'Ready':'Looking ahead';
- $('detail').textContent=!here?'Waiting for your location.':bad?'Trying again in a few seconds.':!fetchedAt?'':heading==null?'Start driving and I\'ll watch the road ahead.':n?`${n} possible stop${n===1?'':'s'} ahead`:'Nothing close yet.';
+ const ready=fetchedAt||!set.cats.length,bad=!ready&&!fetching&&!SERVERS.some(canAsk);
+ const mins=Math.max(1,Math.ceil((Math.min(...SERVERS.map(s=>waits[s]?.until||0))-Date.now())/6e4));
+ $('state').textContent=!here?'Finding you':bad?'Map service is busy':!ready?'Loading places':routeDown?'Can\'t check drives':n?'Finding photos':'Nothing nearby';
+ $('detail').textContent=!here?'Waiting for your location.':bad?`I'll try again in about ${mins>90?Math.round(mins/60)+' hours':mins+' minute'+(mins===1?'':'s')}.`:!ready?'This can take up to 30 seconds.':routeDown?'The driving-distance service isn\'t answering. Trying again.':n?'The first one will show up here.':`No places with photos within ${LOOK} miles. I'll keep looking as you drive.`;
 }
-function place(){const p=showing,d=miles(dist(here,p));$('where').textContent=`${ONE[p.cat]} · ${d==='Right here'?d:p.live?'about '+d+' ahead':d+' away'}`}
-function show(p,live){
- showing=p;p.seen=true;p.live=live;p.min=undefined;
- $('photo').src=p.photo.url;$('photo').alt=p.name;$('name').textContent=p.name;
- $('credit').textContent=(p.photo.near?'Photo taken nearby · ':'')+p.photo.credit;
- $('go').href=mapLink(p);place();$('alert').classList.remove('whole');$('alert').hidden=false;
- saved=[{name:p.name,cat:p.cat,lat:p.lat,lon:p.lon,img:p.photo.url},...saved.filter(s=>s.name!==p.name)].slice(0,40);store('ua-saved',saved);drawSaved();
- if(live){lastAlert=Date.now();chime();speak(`${ONE[p.cat]}, about ${miles(dist(here,p))} ahead. ${p.name}.`)}
+const drive=p=>miles(p.road)==='Right here'?'Right here':`${miles(p.road)} by road, ${p.mins}\u00a0min`;
+function place(){$('where').textContent=`${ONE[showing.cat]} · ${drive(showing)}`}
+function show(p,live,mark=true){
+ showing=p;shownAt=Date.now();if(mark)p.seen=true;
+ if(mark)for(const o of candidates())if(o!==p&&sameSpot(p,o))o.seen=true;
+ $('alert').classList.toggle('nophoto',!p.photo);$('bigsign').textContent=p.name;$('note').textContent=p.note||'';
+ p.low=p.road;
+ if(p.photo)$('photo').src=p.photo.url;else $('photo').removeAttribute('src');$('photo').alt=p.name;$('name').textContent=p.name;
+ $('credit').textContent=creditOf(p);
+ $('go').href=mapLink(p);$('go').textContent=p.url?'Open in Maps':'Directions';place();$('alert').classList.remove('whole');$('alert').hidden=false;
+ saved=[{name:p.name,cat:p.cat,lat:p.lat,lon:p.lon,url:p.url,img:p.photo?.url},...saved.filter(s=>s.name!==p.name)].slice(0,40);store('ua-saved',saved);drawSaved();
+ if(live){lastAlert=Date.now();chime();speak(`${ONE[p.cat]}, ${miles(p.road)} by road, about ${p.mins} minute${p.mins===1?'':'s'}. ${p.name}.`)}
 }
 function hide(){$('alert').hidden=true;showing=null}
 
@@ -247,14 +491,15 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&watch!=nu
 function geoProblem(e){return !window.isSecureContext||location.protocol==='file:'?'This page has to be opened from a web address (https) before it can use your location.'
  :e?.code===1?'Location is turned off for this page. On your iPhone, go to Settings > Privacy & Security > Location Services > Safari Websites, choose While Using, then reload this page.'
  :'I can\'t find your location yet. Try again with a clear view of the sky.'}
-const anyCat=()=>set.cats.length?true:(say('Pick at least one kind of place first.'),false);
+const anyCat=()=>set.cats.length||favs.length?true:(say('Pick at least one kind of place first.'),false);
 $('start').onclick=()=>{
- if(!anyCat())return;say('');unlock();stayOn();heading=null;anchor=null;lastAlert=0;retryAt=0;
+ if(!anyCat())return;say('');unlock();stayOn();heading=null;anchor=null;lastAlert=0;hero=null;upNext=[];
  $('setup').hidden=true;$('drive').hidden=false;
  watch=navigator.geolocation.watchPosition(onPos,e=>{if(e.code===1){stop();say(geoProblem(e))}},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
  status();
 };
 function stop(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;lock?.release().catch(()=>{});lock=null;hide();$('drive').hidden=true;$('setup').hidden=false}
+$('hero').onclick=()=>{if(hero)show(hero,false,false)};
 $('stop').onclick=stop;$('close').onclick=hide;
 $('photo').onclick=()=>$('alert').classList.toggle('whole');
 $('clear').onclick=()=>{saved=[];store('ua-saved',saved);drawSaved()};
@@ -265,14 +510,18 @@ $('near').onclick=async()=>{
   catch(e){say(geoProblem(e));return}
   here={lat:pos.coords.latitude,lon:pos.coords.longitude};
   say('Looking for places near you…');
-  if(!fetchedAt||dist(fetchedAt,here)>3*MI)await findPlaces();
-  const list=[...places.values()].filter(p=>!p.seen&&p.photo!==null).sort((a,b)=>dist(here,a)-dist(here,b)).slice(0,25);
-  for(const p of list)if(await getPhoto(p)){say('');show(p,false);return}
+  if(set.cats.length&&(!fetchedAt||dist(fetchedAt,here)>MOVE*MI))await findPlaces().catch(e=>{if(!favs.length&&!floridaNear().length)throw e});
+  const list=candidates().filter(usable).sort((a,b)=>dist(here,a)-dist(here,b)).slice(0,80);
+  if(list.length){say('Checking driving distances…');
+   try{await measure(list,null)}catch{say('The free driving-distance service didn\'t answer. Wait a minute and try again.');return}}
+  const near=list.filter(p=>p.road<Infinity).sort((a,b)=>a.road-b.road).slice(0,25);
+  for(const p of near)if(await getPhoto(p)||p.named){say('');show(p,false);return}
   say('Nothing with a photo turned up nearby. Try a longer distance or more kinds of places.');
- }catch{say('The free map service didn\'t answer. Wait a minute and try again.')}
+ }catch{say('The free map service is busy. Try again in a few minutes.')}
  finally{b.disabled=false}
 };
-drawSettings();drawSaved();
+window.addEventListener('storage',()=>{waits=load('ua-waits',{})});
+useFavs();drawSettings();drawLists();drawSaved();loadFlorida();
 </script>
 </body>
 </html>
