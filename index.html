@@ -30,7 +30,7 @@ h2{font-size:24px;margin-bottom:10px}
 #lists:not(:empty){margin-bottom:8px}#lists .pick{overflow-wrap:anywhere}
 #listBox{margin-bottom:10px}#listSum{font-size:18px;font-weight:600;padding:12px 0;cursor:pointer}
 #bigsign{flex:1;min-height:0;display:none;align-items:center;justify-content:center;text-align:center;margin:calc(16px + var(--t)) 16px 16px;padding:20px;border:5px solid var(--white);border-radius:28px;overflow:hidden;font-size:clamp(44px,14vmin,110px)}
-#alert.nophoto{background:var(--brown)}#alert.nophoto #photo,#alert.nophoto #name{display:none}#alert.nophoto #bigsign{display:flex}
+#alert.nophoto{background:var(--brown)}#alert.nophoto .pic,#alert.nophoto #name{display:none}#alert.nophoto #bigsign{display:flex}
 #note{font-size:17px;line-height:1.3;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pick{min-height:56px;border:2px solid var(--soft);border-radius:12px;background:none;font-size:19px;font-weight:600;padding:6px}
 .pick[aria-pressed=true]{background:var(--white);color:var(--deep);border-color:var(--white)}
@@ -43,8 +43,13 @@ h2{font-size:24px;margin-bottom:10px}
 #drive{position:fixed;inset:0;min-height:0;display:flex;flex-direction:column;gap:12px}
 #drive{padding:0 0 calc(12px + var(--b))}#drive>#stop{width:auto;min-height:50px;margin:0 calc(14px + var(--r)) 0 calc(14px + var(--l));padding:8px}
 #hero{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;border:0;padding:0;background:var(--brown);text-align:left}
-#heroPic{flex:1;min-height:0;width:100%;object-fit:cover;display:block}
-#hero.plain{justify-content:center;padding-top:var(--t)}#hero.plain #heroPic{display:none}#hero.plain #heroCap{border:0}#hero.plain #heroName{font-size:clamp(44px,14vmin,90px)}
+.pic{flex:1;min-height:0;width:100%;position:relative;overflow:hidden}.pic img{position:absolute;inset:0}
+.ring{display:none;position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:4px solid var(--go);border-radius:50%;box-shadow:0 0 0 2px #0008,inset 0 0 0 2px #0008;pointer-events:none}
+.sky .ring{display:block}
+#heroPic{width:100%;height:100%;object-fit:cover;display:block}
+#gBox summary{font-size:18px;font-weight:600;padding:12px 0;cursor:pointer}#gBox p{margin:0 0 10px;font-size:17px}
+#gKey{width:100%;min-height:56px;font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--soft);background:var(--deep);color:var(--white);margin-bottom:8px}
+#hero.plain{justify-content:center;padding-top:var(--t)}#hero.plain .pic{display:none}#hero.plain #heroCap{border:0}#hero.plain #heroName{font-size:clamp(44px,14vmin,90px)}
 #heroCap{flex:none;border-top:5px solid var(--white);padding:12px calc(16px + var(--r)) 0 calc(16px + var(--l))}
 #heroWhen{font-size:17px;font-weight:600;color:var(--soft)}
 #heroName{font-size:clamp(32px,9vmin,56px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -59,12 +64,13 @@ h2{font-size:24px;margin-bottom:10px}
 #sign .big{font-size:clamp(44px,13vmin,96px)}
 #sign p{font-size:21px;color:var(--soft);line-height:1.35}
 #alert{position:fixed;inset:0;background:#000;z-index:5;display:flex;flex-direction:column}
-#photo{flex:1;min-height:0;width:100%;object-fit:cover;border:0}
+#photo{width:100%;height:100%;display:block;object-fit:cover;border:0}
 #alert.whole #photo{object-fit:contain}
 #cap{flex:none;background:var(--brown);border-top:5px solid var(--white);padding:16px calc(18px + var(--r)) calc(14px + var(--b)) calc(18px + var(--l));display:grid;gap:12px}
 #cap .big{line-height:1.18;font-size:clamp(32px,9vmin,60px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #where{font-size:23px;font-weight:600;color:var(--go)}
 #btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#btns:has(#see:not([hidden])) #close{grid-column:1/-1;min-height:48px}
 #btns .act{min-height:58px;font-size:20px;display:grid;place-items:center}
 #credit{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (orientation:landscape) and (max-height:560px){
@@ -91,23 +97,27 @@ h2{font-size:24px;margin-bottom:10px}
   <button class="act alt" id="add">Add from Google Maps</button>
   <input type="file" id="file" accept=".zip,.csv,.json" multiple hidden>
   <p class="sub" id="favMsg" role="status" hidden></p></section>
+ <section hidden><h2>Real photos from Google</h2><p class="sub" id="gMsg" role="status" style="margin:0"></p>
+  <details id="gBox"><summary>Set up</summary><p class="sub">Paste your own Google Maps key. It stays on this phone. The page stops at 900 photos a month, under Google's 1,000 free.</p>
+  <label for="gKey" class="sub">Google Maps key</label><input id="gKey" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button class="act alt" id="gSave">Save and test</button></details></section>
  <section id="savedBox" hidden><h2>Places you were shown</h2><div id="saved"></div>
   <button class="act alt" id="clear" style="margin-top:12px">Clear this list</button></section>
- <p class="sub" style="font-size:14px">Places © OpenStreetMap contributors. Florida parks from the University of Florida GeoPlan Center. Photos from Wikimedia Commons. Driving distances from OSRM. Check that a place is open before you go.</p>
+ <p class="sub" style="font-size:14px">Places © OpenStreetMap contributors. Florida parks from the University of Florida GeoPlan Center. Photos from Wikimedia Commons, and USGS. Driving distances from OSRM. Check that a place is open before you go.</p>
 </div></main>
 
 <main id="drive" class="screen" hidden>
  <div id="sign"><div class="big" id="state">Looking ahead</div><p id="detail" role="status"></p></div>
- <button id="hero" hidden><img id="heroPic" alt=""><div id="heroCap"><span id="heroWhen"></span><div class="big" id="heroName"></div><div id="heroWhere"></div><small id="heroCredit"></small></div></button>
+ <button id="hero" hidden><div class="pic"><img id="heroPic" alt=""><span class="ring"></span></div><div id="heroCap"><span id="heroWhen"></span><div class="big" id="heroName"></div><div id="heroWhere"></div><small id="heroCredit"></small></div></button>
  <div id="next" hidden></div>
  <button class="act alt" id="stop">Stop</button>
 </main>
 
 <section id="alert" hidden aria-label="Place coming up">
- <img id="photo" alt=""><div id="bigsign" class="big"></div>
+ <div class="pic"><img id="photo" alt=""><span class="ring"></span></div><div id="bigsign" class="big"></div>
  <div id="cap">
   <div><div class="big" id="name"></div><div id="where"></div><div id="note"></div></div>
-  <div id="btns"><a class="act" id="go">Directions</a><button class="act alt" id="close">Close</button></div>
+  <div id="btns"><a class="act alt" id="see">See photos</a><a class="act" id="go">Directions</a><button class="act alt" id="close">Close</button></div>
   <div id="credit"></div>
  </div>
 </section>
@@ -306,8 +316,8 @@ let florida=[],flLoading=null,flHere=null,flClose=[];
 const tidy=n=>n.replace(/\s*\((MAIN|SECONDARY)?\s*ENTRANCE\)/i,'').replace(/\s*(&|AND)\s*(BOAT RAMP|BEACH ACCESS)\s*$/i,'').trim().toLowerCase()
  .replace(/[\p{L}\p{N}'’.]+/gu,(w,i)=>i&&/^(of|the|and|at|in|on|for|de|la)$/.test(w)?w:/^[^aeiouy.]{2,3}$/.test(w)&&!/^(dr|st|jr|sr|mt|ft|rd|\d+)$/.test(w)?w.toUpperCase():w.replace(/^(mc)?./,m=>m.length>2?'Mc'+m[2].toUpperCase():m.toUpperCase()));
 function useFlorida(rows){
- const make=(name,lat,lon,kind,i)=>({id:'f'+i,name,lat,lon,named:true,fl:kind,cat:kind===LOCAL?'local':kind===TRAIL?'hike':'park',tags:{},score:[0,2,4,2][kind],seen:false,photo:undefined});
- florida=[...NATIONAL.map(([n,a,b],i)=>make(n,a,b,STATE,'n'+i)),...rows.map(([n,a,b,k],i)=>make(n,a,b,k,i))];flHere=null;
+ const make=(name,lat,lon,kind,i,acres=0)=>({id:'f'+i,acres,name,lat,lon,named:true,fl:kind,cat:kind===LOCAL?'local':kind===TRAIL?'hike':'park',tags:{},score:[0,2,4,2][kind],seen:false,photo:undefined});
+ florida=[...NATIONAL.map(([n,a,b],i)=>make(n,a,b,STATE,'n'+i)),...rows.map(([n,a,b,k,ac],i)=>make(n,a,b,k,i,ac))];flHere=null;
 }
 function floridaNear(){
  if(!here||!florida.length)return[];
@@ -317,7 +327,7 @@ function floridaNear(){
 const flSay=t=>{$('flMsg').textContent=t;$('flMsg').hidden=!t};
 const flDone=()=>flSay(`${florida.length.toLocaleString('en-US')} Florida parks and trailheads are on this phone.`);
 function loadFlorida(){
- const kept=load('ua-florida',null);
+ let kept=load('ua-florida',null);if(kept&&kept.v!==2)kept=null;
  if(kept?.rows?.length){useFlorida(kept.rows);flDone();if(Date.now()-kept.t<90*864e5)return Promise.resolve()}
  if(flLoading)return flLoading;
  if(!florida.length)flSay('Loading Florida\'s parks…');
@@ -327,10 +337,10 @@ function loadFlorida(){
    if(!j.features)throw Error('florida');
    for(const{attributes:a}of j.features){const n=(a.NAME||'').trim();if(!n||!(a.LAT_DD>24&&a.LAT_DD<31.2&&a.LONG_DD<-79))continue;
     const k=a.TYPE==='STATE PARK ENTRANCES'||/STATE PARK/.test(n)?STATE:/TRAIL/.test(a.TYPE)?TRAIL:/^NATURE|HISTORICAL/.test(a.TYPE)||a.ACRES>=40?PARK:LOCAL;
-    rows.push([tidy(n),+a.LAT_DD.toFixed(5),+a.LONG_DD.toFixed(5),k])}
+    rows.push([tidy(n),+a.LAT_DD.toFixed(5),+a.LONG_DD.toFixed(5),k,Math.round(a.ACRES||0)])}
    if(j.features.length<2000&&!j.exceededTransferLimit)break;
   }
-  useFlorida(rows);store('ua-florida',{t:Date.now(),rows});flDone();
+  useFlorida(rows);store('ua-florida',{t:Date.now(),v:2,rows});flDone();
  })().catch(()=>{if(!florida.length){useFlorida([]);flSay('Florida\'s park list didn\'t load. It will try again next time you open this page.')}}).finally(()=>{flLoading=null});
 }
 const plainName=p=>p.name.replace(/\s*\(.*?\)/g,'').replace(/"/g,'');
@@ -385,7 +395,10 @@ async function findPhoto(p){
   for(const g of j.query?.pages||[])if(r=toPhoto(g,false))return r}
  if(p.fl!=null){ // the photo must name this park and be taken near it; only state and national parks may match by name alone
   r=await searchPhoto(`nearcoord:10km,${p.lat},${p.lon} "${plainName(p)}"`);
-  return r||(p.fl===STATE?searchPhoto(`"${plainName(p)}" Florida`):null)}
+  if(!r&&p.fl===STATE)r=await searchPhoto(`"${plainName(p)}" Florida`);
+  if(!r&&p.acres>=5){const m=Math.round(Math.min(600,Math.sqrt(p.acres*4047)*.45)),j=await getJSON(`${COMMONS}&generator=geosearch&ggsnamespace=6&ggslimit=10&ggsradius=${m}&ggscoord=${p.lat}|${p.lon}`);
+   r=(j.query?.pages||[]).sort((a,b)=>a.index-b.index).map(g=>toPhoto(g,true)).find(Boolean)}
+  return r||null}
  if(p.cat==='fav'&&/^\d/.test(p.name))return null; // a street address
  if(p.cat==='historic'||p.cat==='attr')return null;
  const radius={waterfall:200,view:150,hike:400,park:300,fav:300}[p.cat];
@@ -399,11 +412,55 @@ async function findPhoto(p){
  return c.sort((a,b)=>(a.g.index||0)-(b.g.index||0))[0]?.ph||null;
 }
 const preload=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok();i.onerror=()=>no(Error('photo'));i.src=u});
+// Public-domain aerial photo from the US Geological Survey: covers every place in the US.
+const inUS=p=>(p.lat>24.3&&p.lat<49.5&&p.lon>-125&&p.lon<-66.8)||(p.lat>18.8&&p.lat<22.4&&p.lon>-160.4&&p.lon<-154.7);
+function aerial(p){
+ if(!p.named||!inUS(p))return null;
+ const span=p.acres?Math.min(3000,Math.max(420,Math.sqrt(p.acres*4047)*1.7)):p.fl!=null?1000:380;
+ const R=6378137,x=R*rad(p.lon),y=R*Math.log(Math.tan(Math.PI/4+rad(p.lat)/2)),h=span/2/Math.cos(rad(p.lat));
+ const u=n=>`https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=${[x-h,y-h,x+h,y+h].map(v=>v.toFixed(1)).join()}&bboxSR=3857&imageSR=3857&size=${n},${n}&format=jpg&f=image`;
+ return{url:u(900),small:u(260),sky:true,credit:'View from above · USGS'}}
+
+/* ---------- real photos from Google (optional, uses the person's own key) ---------- */
+// Google gives 1,000 photos a month free. This stops at 900 so it never reaches the paid part.
+const G_MAX=900,G='https://places.googleapis.com/v1/';
+try{localStorage.removeItem('ua-gkey')}catch{} // Google key option is switched off: nothing here can cost money
+let gKey='',gUse=load('ua-guse',{}),gStop='';
+const month=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}).slice(0,7);
+const gCount=()=>gUse.m===month()?gUse.n:0;
+const gFind=()=>gUse.m===month()?gUse.s||0:0; // searches: 5,000 a month are free, this stops at 4,500
+const gAdd=(n,s)=>{gUse={m:month(),n:gCount()+n,s:gFind()+s};store('ua-guse',gUse)};
+const words=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').split(/[^\p{L}\p{N}]+/u).filter(w=>w&&!/^(the|and|of|at|a|park|preserve|state|city|county|florida|trail|trailhead)$/.test(w));
+const sameName=(a,b)=>{const x=words(a),y=words(b);if(!x.length||!y.length)return a.toLowerCase().trim()===b.toLowerCase().trim();
+ const hit=x.filter(w=>y.includes(w)).length;return hit/Math.min(x.length,y.length)>=.99||hit/Math.max(x.length,y.length)>=.6};
+async function gFetch(path,opt){
+ const q=await fetch(G+path,opt),j=await q.json().catch(()=>({}));
+ if(!q.ok){const e=Error(j.error?.message||'HTTP '+q.status);e.code=q.status;throw e}return j}
+async function googlePhoto(p){
+ gAdd(0,1);
+ const j=await gFetch('places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':gKey,'X-Goog-FieldMask':'places.displayName,places.location,places.photos'},
+  body:JSON.stringify({textQuery:plainName(p),pageSize:5,locationBias:{circle:{center:{latitude:p.lat,longitude:p.lon},radius:3000}}})});
+ const hit=(j.places||[]).find(g=>g.photos?.length&&g.location&&dist(p,{lat:g.location.latitude,lon:g.location.longitude})<(p.fl===STATE?15000:5000)&&sameName(p.name,g.displayName?.text||''));
+ if(!hit)return null;
+ const ph=hit.photos.find(x=>x.widthPx>=x.heightPx)||hit.photos[0];gAdd(1,0);
+ const m=await gFetch(`${ph.name}/media?maxWidthPx=1200&skipHttpRedirect=true&key=${enc(gKey)}`);
+ if(!m.photoUri)return null;await preload(m.photoUri);
+ return{url:m.photoUri,google:true,credit:[...(ph.authorAttributions||[]).map(a=>a.displayName),'Google Maps'].filter(Boolean).join(' · ')}
+}
+// Only asked for places that are about to be on screen, to make the free photos last.
+function upgrade(p){
+ if(!gKey||gStop||p.gTried||!p.photo?.sky&&p.photo!==null||gCount()>=G_MAX||gFind()>=4500)return;
+ p.gTried=true;
+ googlePhoto(p).then(ph=>{if(!ph)return;p.photo=ph;if(showing===p)paint(p);if(watch!=null)tick()},e=>{
+  if(e.code===400||e.code===401||e.code===403||e.code===429){gStop=e.message;gSay()}else p.gTried=false,p.gFails=(p.gFails||0)+1,p.gFails>2&&(p.gTried=true)});
+}
+function gSay(t){$('gMsg').textContent=t||(gStop?'Google said: '+gStop:gKey?`On. ${gCount()} of ${G_MAX} free photos used this month.`:'Off.')}
+
 async function getPhoto(p){
  if(p.photo!==undefined||p.busy||(p.wait||0)>Date.now())return p.photo;
  p.busy=true;
- try{const ph=await findPhoto(p);if(ph)await preload(ph.url);p.photo=ph}
- catch{p.tries=(p.tries||0)+1;p.wait=Date.now()+15000;if(p.tries>3)p.photo=null}
+ try{const ph=await findPhoto(p);if(ph)await preload(ph.url);p.photo=ph||aerial(p)}
+ catch{p.tries=(p.tries||0)+1;p.wait=Date.now()+15000;if(p.tries>1&&p.named||p.tries>3)p.photo=aerial(p)}
  finally{p.busy=false}
  return p.photo;
 }
@@ -419,6 +476,7 @@ function onPos(pos){
  tick();
 }
 let hero=null,upNext=[],shownAt=0;
+const ground=p=>p.photo&&!p.photo.sky;
 function tick(){
  if(!here||watch==null)return;
  const now=Date.now(),max=set.dist*MI;
@@ -428,32 +486,33 @@ function tick(){
  // Before the car has moved there is no "ahead", so everything nearby counts.
  const list=candidates().filter(p=>(p.photo!==null||p.named)&&(heading==null||isAhead(p))).map(p=>{const d=dist(here,p);return{p,d,rank:d-p.score*Math.min(1.5*MI,max/2)}}).filter(x=>x.d<LOOK*MI).sort((a,b)=>a.rank-b.rank);
  checkRoads(list.slice(0,120));
- const done=list.filter(x=>x.p.photo).length;
+ const done=list.filter(x=>x.p.photo&&!x.p.photo.sky).length;
  if(!working){const n=list.slice(0,60).find(x=>x.p.photo===undefined&&!x.p.busy&&(x.p.wait||0)<now&&x.p.road!==Infinity&&(done<8||x.d<max+2*MI&&done<40));
   if(n){working=true;getPhoto(n.p).finally(()=>setTimeout(()=>{working=false;tick()},250))}}
  if(!showing&&heading!=null&&now-lastAlert>GAP){
-  const ok=list.filter(x=>!x.p.seen&&x.p.photo!==undefined&&x.p.road<=max&&odo-x.p.roadAt<step()*2&&x.p.road>Math.max(150,speed*12)).sort((a,b)=>(b.p.score+(b.p.photo?3:0))-(a.p.score+(a.p.photo?3:0))||a.p.road-b.p.road);
+  const ok=list.filter(x=>!x.p.seen&&x.p.photo!==undefined&&x.p.road<=max&&odo-x.p.roadAt<step()*2&&x.p.road>Math.max(150,speed*12)).sort((a,b)=>(b.p.score+(ground(b.p)?3:0))-(a.p.score+(ground(a.p)?3:0))||a.p.road-b.p.road);
   if(ok.length)show(ok[0].p,true);
  }
  drawNext(list);status(list.length);
 }
 // Always keeps the nearest stop on screen as a big photo, with the next three under it.
 function drawNext(list){
- const go=[],far=p=>p.road+(p.photo?0:p.cat==='fav'?2*MI:5*MI); // parks without a photo give way to nearby places that have one
+ const go=[],far=p=>p.road+(ground(p)?0:p.cat==='fav'?1*MI:3*MI); // a view from above gives way to nearby places with a real photo
  for(const{p,d}of list.filter(x=>x.p.photo!==undefined&&x.p.road<Infinity&&x.p.road<x.d*3+2*MI).sort((a,b)=>far(a.p)-far(b.p)))
   if(!go.some(o=>sameSpot(o,p)))go.push(p);
- const best=go.find(p=>p.photo)||go[0]||null;
- if(!hero||!go.includes(hero)||(best&&hero.road>best.road+.3*MI)||(!hero.photo&&best.photo))hero=best;
+ const best=go.find(ground)||go.find(p=>p.photo)||go[0]||null;
+ if(!hero||!go.includes(hero)||(best&&hero.road>best.road+.3*MI)||(!ground(hero)&&ground(best)))hero=best;
  upNext=hero?[hero,...go.filter(p=>p!==hero).slice(0,3)]:[];
+ upNext.forEach(upgrade);
  $('sign').hidden=!!hero;$('hero').hidden=$('next').hidden=!hero;
  if(!hero)return;
- if($('hero').dataset.id!==hero.id){$('hero').dataset.id=hero.id;$('hero').classList.toggle('plain',!hero.photo);
+ const hk=hero.id+(hero.photo?.url||'');if($('hero').dataset.id!==hk){$('hero').dataset.id=hk;$('hero').classList.toggle('sky',!!hero.photo?.sky);$('hero').classList.toggle('plain',!hero.photo);
   if(hero.photo)$('heroPic').src=hero.photo.url;$('heroName').textContent=hero.name;$('heroCredit').textContent=creditOf(hero)}
  $('heroWhen').textContent=heading==null?'Closest to you':'Coming up';$('heroWhere').textContent=`${ONE[hero.cat]} · ${drive(hero)}`;
- const box=$('next'),rest=upNext.slice(1),key=rest.map(p=>p.id).join();
+ const box=$('next'),rest=upNext.slice(1),key=rest.map(p=>p.id+(p.photo?.url||'')).join();
  if(box.dataset.key!==key){box.dataset.key=key;box.replaceChildren(...rest.map(p=>{
   const b=document.createElement('button'),m=document.createElement('b'),n=document.createElement('span');
-  if(p.photo){const i=new Image();i.src=p.photo.url;i.alt='';b.append(i)}else{const i=document.createElement('i');i.textContent=ONE[p.cat];b.append(i)}
+  if(p.photo){const i=new Image();i.src=p.photo.small||p.photo.url;i.alt='';b.append(i)}else{const i=document.createElement('i');i.textContent=ONE[p.cat];b.append(i)}
   n.textContent=p.name;b.append(m,n);b.onclick=()=>show(p,false,false);return b}))}
  rest.forEach((p,i)=>{box.children[i].querySelector('b').textContent=miles(p.road).replace(/ miles?$/,' mi')});
 }
@@ -466,15 +525,20 @@ function status(n=0){
 }
 const drive=p=>miles(p.road)==='Right here'?'Right here':`${miles(p.road)} by road, ${p.mins}\u00a0min`;
 function place(){$('where').textContent=`${ONE[showing.cat]} · ${drive(showing)}`}
+function paint(p){
+ $('alert').classList.toggle('nophoto',!p.photo);$('alert').classList.toggle('sky',!!p.photo?.sky);
+ if(p.photo)$('photo').src=p.photo.url;else $('photo').removeAttribute('src');$('credit').textContent=creditOf(p)}
+$('photo').onerror=()=>{if(showing){$('alert').classList.add('nophoto');$('alert').classList.remove('sky')}};
+$('heroPic').onerror=()=>{$('hero').classList.add('plain');$('hero').classList.remove('sky')};
 function show(p,live,mark=true){
  showing=p;shownAt=Date.now();if(mark)p.seen=true;
  if(mark)for(const o of candidates())if(o!==p&&sameSpot(p,o))o.seen=true;
- $('alert').classList.toggle('nophoto',!p.photo);$('bigsign').textContent=p.name;$('note').textContent=p.note||'';
+ upgrade(p);paint(p);$('bigsign').textContent=p.name;$('note').textContent=p.note||'';
  p.low=p.road;
- if(p.photo)$('photo').src=p.photo.url;else $('photo').removeAttribute('src');$('photo').alt=p.name;$('name').textContent=p.name;
- $('credit').textContent=creditOf(p);
- $('go').href=mapLink(p);$('go').textContent=p.url?'Open in Maps':'Directions';place();$('alert').classList.remove('whole');$('alert').hidden=false;
- saved=[{name:p.name,cat:p.cat,lat:p.lat,lon:p.lon,url:p.url,img:p.photo?.url},...saved.filter(s=>s.name!==p.name)].slice(0,40);store('ua-saved',saved);drawSaved();
+ $('photo').alt=p.name;$('name').textContent=p.name;
+ 
+ $('go').href=mapLink(p);$('go').textContent=p.url?'Photos & directions':'Directions';$('see').hidden=!!p.url;$('see').href=`https://www.google.com/maps/search/${enc(plainName(p))}/@${p.lat},${p.lon},16z`;place();$('alert').classList.remove('whole');$('alert').hidden=false;
+ saved=[{name:p.name,cat:p.cat,lat:p.lat,lon:p.lon,url:p.url,img:p.photo?.google?undefined:p.photo?.small||p.photo?.url},...saved.filter(s=>s.name!==p.name)].slice(0,40);store('ua-saved',saved);drawSaved();
  if(live){lastAlert=Date.now();chime();speak(`${ONE[p.cat]}, ${miles(p.road)} by road, about ${p.mins} minute${p.mins===1?'':'s'}. ${p.name}.`)}
 }
 function hide(){$('alert').hidden=true;showing=null}
@@ -500,6 +564,13 @@ $('start').onclick=()=>{
 };
 function stop(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;lock?.release().catch(()=>{});lock=null;hide();$('drive').hidden=true;$('setup').hidden=false}
 $('hero').onclick=()=>{if(hero)show(hero,false,false)};
+$('gSave').onclick=async()=>{
+ gKey=$('gKey').value.trim();store('ua-gkey',gKey);gStop='';$('gKey').value='';for(const p of[...favs,...florida,...places.values()])p.gTried=false;
+ if(!gKey){gSay();return}
+ gSay('Testing…');
+ try{const ph=await googlePhoto({name:'Lake Eola Park',lat:28.5434,lon:-81.3731});gSay(ph?'It works. Real photos are on.':'The key works, but the test photo wasn\'t found. Photos are on.')}
+ catch(e){gSay(e.code?'Google said: '+e.message:'Couldn\'t reach Google. Check your connection and the key\'s website setting.');if(e.code)gStop=e.message}
+};
 $('stop').onclick=stop;$('close').onclick=hide;
 $('photo').onclick=()=>$('alert').classList.toggle('whole');
 $('clear').onclick=()=>{saved=[];store('ua-saved',saved);drawSaved()};
@@ -521,7 +592,7 @@ $('near').onclick=async()=>{
  finally{b.disabled=false}
 };
 window.addEventListener('storage',()=>{waits=load('ua-waits',{})});
-useFavs();drawSettings();drawLists();drawSaved();loadFlorida();
+useFavs();drawSettings();drawLists();drawSaved();loadFlorida();gSay();
 </script>
 </body>
 </html>
