@@ -375,6 +375,7 @@ function checkRoads(list){
  const now=Date.now();if(routing||now<routeWait)return;
  const ask=list.map(x=>x.p).filter(due);if(showing&&odo-showing.roadAt>=160&&!ask.includes(showing))ask.unshift(showing);
  if(!ask.length)return;
+ for(const{p}of list)if(ask.length<40&&!ask.includes(p))ask.push(p); // measured together, so the order is right
  routing=true;routeWait=now+(set.dist<1?6000:10000);
  measure(ask.slice(0,40),speed>3?heading:null).then(()=>{routeFails=0},()=>{routeWait=Date.now()+Math.min(3e5,15000*2**routeFails++)}).finally(()=>{routing=false;tick()});
 }
@@ -397,8 +398,6 @@ async function findPhoto(p){
  if(p.fl!=null){ // the photo must name this park and be taken near it; only state and national parks may match by name alone
   r=await searchPhoto(`nearcoord:10km,${p.lat},${p.lon} "${plainName(p)}"`);
   if(!r&&p.fl===STATE)r=await searchPhoto(`"${plainName(p)}" Florida`);
-  if(!r&&p.acres>=5){const m=Math.round(Math.min(600,Math.sqrt(p.acres*4047)*.45)),j=await getJSON(`${COMMONS}&generator=geosearch&ggsnamespace=6&ggslimit=10&ggsradius=${m}&ggscoord=${p.lat}|${p.lon}`);
-   r=(j.query?.pages||[]).sort((a,b)=>a.index-b.index).map(g=>toPhoto(g,true)).find(Boolean)}
   return r||null}
  if(p.cat==='fav'&&/^\d/.test(p.name))return null; // a street address
  if(p.cat==='historic'||p.cat==='attr')return null;
@@ -477,7 +476,8 @@ function onPos(pos){
  tick();
 }
 let hero=null,upNext=[],shownAt=0;
-const ground=p=>p.photo&&!p.photo.sky;
+// The picture to show right now: the found photo, or the view from above while the search is still running.
+const pic=p=>p.photo||(p.photo===undefined?(p.above??=aerial(p)):null);
 function tick(){
  if(!here||watch==null)return;
  const now=Date.now(),max=set.dist*MI;
@@ -485,39 +485,40 @@ function tick(){
   findPlaces().then(()=>setTimeout(tick),()=>status());
  if(showing){place();if(now-shownAt>SHOW_FOR||showing.road>showing.low+.4*MI)hide()}
  // Before the car has moved there is no "ahead", so everything nearby counts.
- const list=candidates().filter(p=>(p.photo!==null||p.named)&&(heading==null||isAhead(p))).map(p=>{const d=dist(here,p);return{p,d,rank:d-p.score*Math.min(1.5*MI,max/2)}}).filter(x=>x.d<LOOK*MI).sort((a,b)=>a.rank-b.rank);
+ const list=candidates().filter(p=>(p.photo!==null||p.named)&&(heading==null||isAhead(p))).map(p=>{const d=dist(here,p);return{p,d,rank:d-p.score*Math.min(1.5*MI,max/2)}}).filter(x=>x.d<LOOK*MI).sort((a,b)=>a.d-b.d);
+ list.push(...list.splice(40).sort((a,b)=>a.rank-b.rank));
  checkRoads(list.slice(0,120));
  const done=list.filter(x=>x.p.photo&&!x.p.photo.sky).length;
  if(!working){const n=list.slice(0,60).find(x=>x.p.photo===undefined&&!x.p.busy&&(x.p.wait||0)<now&&x.p.road!==Infinity&&(done<8||x.d<max+2*MI&&done<40));
-  if(n){working=true;getPhoto(n.p).finally(()=>setTimeout(()=>{working=false;tick()},250))}}
+  if(n){working=true;getPhoto(n.p).finally(()=>{if(showing===n.p)paint(n.p);return 0}).finally(()=>setTimeout(()=>{working=false;tick()},250))}}
  if(!showing&&heading!=null&&now-lastAlert>GAP){
-  const ok=list.filter(x=>!x.p.seen&&x.p.photo!==undefined&&x.p.road<=max&&odo-x.p.roadAt<step()*2&&x.p.road>Math.max(150,speed*12)).sort((a,b)=>(b.p.score+(ground(b.p)?3:0))-(a.p.score+(ground(a.p)?3:0))||a.p.road-b.p.road);
+  const ok=list.filter(x=>!x.p.seen&&(x.p.photo!==undefined||x.p.named)&&x.p.road<=max&&odo-x.p.roadAt<step()*2&&x.p.road>Math.max(150,speed*12)).sort((a,b)=>a.p.road-b.p.road);
   if(ok.length)show(ok[0].p,true);
  }
  drawNext(list);status(list.length);
 }
 // Always keeps the nearest stop on screen as a big photo, with the next three under it.
 function drawNext(list){
- const go=[],far=p=>p.road+(ground(p)?0:p.cat==='fav'?1*MI:3*MI); // a view from above gives way to nearby places with a real photo
- for(const{p,d}of list.filter(x=>x.p.photo!==undefined&&x.p.road<Infinity&&x.p.road<x.d*3+2*MI).sort((a,b)=>far(a.p)-far(b.p)))
+ const go=[];
+ for(const{p,d}of list.filter(x=>(x.p.photo!==undefined||x.p.named)&&x.p.road<Infinity&&x.p.road<x.d*3+2*MI).sort((a,b)=>a.p.road-b.p.road))
   if(!go.some(o=>sameSpot(o,p)))go.push(p);
- const best=go.find(ground)||go.find(p=>p.photo)||go[0]||null;
- if(!hero||!go.includes(hero)||(best&&hero.road>best.road+.3*MI)||(!ground(hero)&&ground(best)))hero=best;
+ const best=go[0]||null;
+ if(!hero||!go.includes(hero)||hero.road>best.road+.05*MI)hero=best; // the tiny margin only stops two equal places from flickering
  upNext=hero?[hero,...go.filter(p=>p!==hero).slice(0,3)]:[];
  upNext.forEach(upgrade);
  $('sign').hidden=!!hero;$('hero').hidden=$('next').hidden=!hero;
  if(!hero)return;
- const hk=hero.id+(hero.photo?.url||'');if($('hero').dataset.id!==hk){$('hero').dataset.id=hk;$('hero').classList.toggle('sky',!!hero.photo?.sky);$('hero').classList.toggle('plain',!hero.photo);
-  if(hero.photo)$('heroPic').src=hero.photo.url;$('heroName').textContent=hero.name;$('heroCredit').textContent=creditOf(hero)}
+ const hp=pic(hero),hk=hero.id+(hp?.url||'');if($('hero').dataset.id!==hk){$('hero').dataset.id=hk;$('hero').classList.toggle('sky',!!hp?.sky);$('hero').classList.toggle('plain',!hp);
+  if(hp)$('heroPic').src=hp.url;$('heroName').textContent=hero.name;$('heroCredit').textContent=creditOf(hero)}
  $('heroWhen').textContent=heading==null?'Closest to you':'Coming up';$('heroWhere').textContent=`${ONE[hero.cat]} · ${drive(hero)}`;
- const box=$('next'),rest=upNext.slice(1),key=rest.map(p=>p.id+(p.photo?.url||'')).join();
+ const box=$('next'),rest=upNext.slice(1),key=rest.map(p=>p.id+(pic(p)?.url||'')).join();
  if(box.dataset.key!==key){box.dataset.key=key;box.replaceChildren(...rest.map(p=>{
   const b=document.createElement('button'),m=document.createElement('b'),n=document.createElement('span');
-  if(p.photo){const i=new Image();i.src=p.photo.small||p.photo.url;i.alt='';b.append(i)}else{const i=document.createElement('i');i.textContent=ONE[p.cat];b.append(i)}
+  if(pic(p)){const i=new Image();i.src=pic(p).small||pic(p).url;i.alt='';b.append(i)}else{const i=document.createElement('i');i.textContent=ONE[p.cat];b.append(i)}
   n.textContent=p.name;b.append(m,n);b.onclick=()=>show(p,false,false);return b}))}
  rest.forEach((p,i)=>{box.children[i].querySelector('b').textContent=miles(p.road).replace(/ miles?$/,' mi')});
 }
-const creditOf=p=>p.photo?(p.photo.near?'Photo taken nearby · ':'')+p.photo.credit:'';
+const creditOf=p=>{const c=pic(p);return c?(c.near?'Photo taken nearby · ':'')+c.credit:''};
 function status(n=0){
  const ready=fetchedAt||!set.cats.length,bad=!ready&&!fetching&&!SERVERS.some(canAsk);
  const mins=Math.max(1,Math.ceil((Math.min(...SERVERS.map(s=>waits[s]?.until||0))-Date.now())/6e4));
@@ -526,9 +527,9 @@ function status(n=0){
 }
 const drive=p=>miles(p.road)==='Right here'?'Right here':`${miles(p.road)} by road, ${p.mins}\u00a0min`;
 function place(){$('where').textContent=`${ONE[showing.cat]} · ${drive(showing)}`}
-function paint(p){
- $('alert').classList.toggle('nophoto',!p.photo);$('alert').classList.toggle('sky',!!p.photo?.sky);
- if(p.photo)$('photo').src=p.photo.url;else $('photo').removeAttribute('src');$('credit').textContent=creditOf(p)}
+function paint(p){const c=pic(p);
+ $('alert').classList.toggle('nophoto',!c);$('alert').classList.toggle('sky',!!c?.sky);
+ if(c)$('photo').src=c.url;else $('photo').removeAttribute('src');$('credit').textContent=creditOf(p)}
 $('photo').onerror=()=>{if(showing){$('alert').classList.add('nophoto');$('alert').classList.remove('sky')}};
 $('heroPic').onerror=()=>{$('hero').classList.add('plain');$('hero').classList.remove('sky')};
 function show(p,live,mark=true){
@@ -540,15 +541,14 @@ function show(p,live,mark=true){
  
  $('go').href=mapLink(p);$('go').textContent=p.url?'Photos & directions':'Directions';$('see').hidden=!!p.url;$('see').href=`https://www.google.com/maps/search/${enc(plainName(p))}/@${p.lat},${p.lon},16z`;place();$('alert').classList.remove('whole');$('alert').hidden=false;
  saved=[{name:p.name,cat:p.cat,lat:p.lat,lon:p.lon,url:p.url,img:p.photo?.google?undefined:p.photo?.small||p.photo?.url},...saved.filter(s=>s.name!==p.name)].slice(0,40);store('ua-saved',saved);drawSaved();
- if(live){lastAlert=Date.now();chime();speak(`${ONE[p.cat]}, ${miles(p.road)} by road, about ${p.mins} minute${p.mins===1?'':'s'}. ${p.name}.`)}
+ if(live){lastAlert=Date.now();chime()}
 }
 function hide(){$('alert').hidden=true;$('alert').classList.remove('browse');showing=null;browse=null}
 
 /* ---------- sound and screen ---------- */
-function unlock(){try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch{}}
+function unlock(){try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();}catch{}}
 function chime(){try{audio.resume();[660,880].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.22;
  o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.65)})}catch{}}
-function speak(t){setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u)}catch{}},900)}
 async function stayOn(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&watch!=null){stayOn();audio?.resume()}});
 
