@@ -691,28 +691,26 @@ h2{font-size:24px;margin-bottom:10px}
 #saved img{width:84px;height:64px;object-fit:cover;border-radius:8px;background:var(--deep)}
 #saved small{display:block;font-weight:400;font-size:16px;color:var(--soft)}
 #drive{position:fixed;inset:0;min-height:0;display:flex;flex-direction:column;gap:12px}
-#drive{padding:0 0 calc(12px + var(--b))}#foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 calc(14px + var(--r)) 0 calc(14px + var(--l))}#foot .act{min-height:50px;padding:8px}
-#hero{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;border:0;padding:0;background:var(--brown);text-align:left}
+#drive{padding:0 0 calc(12px + var(--b))}#foot{display:grid;margin:0 calc(14px + var(--r)) 0 calc(14px + var(--l))}#foot .act{min-height:50px;padding:8px}
 .pic{flex:1;min-height:0;width:100%;position:relative;overflow:hidden}.pic img{position:absolute;inset:0}
 .ring{display:none;position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:4px solid var(--go);border-radius:50%;box-shadow:0 0 0 2px #0008,inset 0 0 0 2px #0008;pointer-events:none}
 .sky .ring{display:block}
+#driveMap{border-bottom:5px solid var(--white)}
+#hero{flex:none;display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;width:100%;border:0;padding:0 calc(14px + var(--r)) 0 calc(14px + var(--l));background:none;text-align:left}
+#hero .pic{height:118px;border-radius:12px;background:var(--deep)}#hero .ring{width:34px;height:34px;margin:-17px 0 0 -17px;border-width:3px}
 #heroPic{width:100%;height:100%;object-fit:cover;display:block}
-#gBox summary{font-size:18px;font-weight:600;padding:12px 0;cursor:pointer}#gBox p{margin:0 0 10px;font-size:17px}
-#gKey{width:100%;min-height:56px;font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--soft);background:var(--deep);color:var(--white);margin-bottom:8px}
-#hero.plain{justify-content:center;padding-top:var(--t)}#hero.plain .pic{display:none}#hero.plain #heroCap{border:0}#hero.plain #heroName{font-size:clamp(44px,14vmin,90px)}
-#heroCap{flex:none;border-top:5px solid var(--white);padding:12px calc(16px + var(--r)) 0 calc(16px + var(--l))}
-#heroWhen{font-size:17px;font-weight:600;color:var(--soft)}
-#heroName{font-size:clamp(32px,9vmin,56px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#heroWhere{font-size:22px;font-weight:600;color:var(--go)}
+#hero.plain{grid-template-columns:1fr}#hero.plain .pic{display:none}
+#heroCap{min-width:0}
+#heroWhen{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:600;color:var(--soft)}#heroWhen svg{width:22px;height:22px;fill:var(--go);flex:none}
+#heroName{font-size:clamp(26px,7.4vmin,40px);line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#heroWhere{font-size:19px;font-weight:600;color:var(--go);line-height:1.25}
 #heroCredit{display:block;font-size:11px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #next{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 calc(14px + var(--r)) 0 calc(14px + var(--l))}#next:empty{display:none}
 #next button{min-width:0;border:0;padding:0;background:none;text-align:left}
 #next img,#next i{display:flex;align-items:center;justify-content:center;width:100%;height:76px;object-fit:cover;border-radius:10px;background:var(--deep);font-style:normal;font-size:14px;text-align:center}
 #next b{display:block;font-size:19px;margin-top:3px}#next span{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#drive #sign{margin:calc(16px + var(--t)) 16px 0}
-#sign{flex:1;border:5px solid var(--white);border-radius:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;gap:14px;min-height:0}
-#sign .big{font-size:clamp(44px,13vmin,96px)}
-#sign p{font-size:21px;color:var(--soft);line-height:1.35}
+#sign{flex:none;padding:0 calc(14px + var(--r)) 0 calc(14px + var(--l));display:grid;gap:4px}
+#sign .big{font-size:30px}#sign p{font-size:18px;color:var(--soft);line-height:1.35}
 #alert{position:fixed;inset:0;background:#000;z-index:5;display:flex;flex-direction:column}
 #photo{width:100%;height:100%;display:block;object-fit:cover;border:0}
 #alert.whole #photo{object-fit:contain}
@@ -727,14 +725,16 @@ h2{font-size:24px;margin-bottom:10px}
 #btns .act{min-height:58px;font-size:20px;padding:8px;display:grid;place-items:center}
 #credit{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mapView{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;background:var(--brown)}
-#map{flex:1;min-height:0;min-width:0;background:#dfe5dc;font:inherit}
+#mapSlot,#driveMap{flex:1;min-height:0;min-width:0;position:relative}
+#mapBox{position:absolute;inset:0;isolation:isolate}#map{position:absolute;inset:0;background:#dfe5dc;font:inherit}
+#mapMe{position:absolute;z-index:1100;right:calc(10px + var(--r));top:calc(10px + var(--t));min-height:46px;padding:8px 16px;border:0;border-radius:23px;background:#1a73e8;color:#fff;font-size:17px;font-weight:700;box-shadow:0 2px 6px #0007}
 #mapCap{flex:none;border-top:5px solid var(--white);padding:12px calc(14px + var(--r)) calc(12px + var(--b)) calc(14px + var(--l));display:flex;flex-direction:column;gap:8px;background:var(--brown)}
 #mapHead{font-size:24px}
 #mapList button{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;min-height:46px;border:0;background:none;text-align:left;font-size:18px;font-weight:600;padding:4px 0}
 #mapList span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mapList small{font-size:16px;font-weight:400;color:var(--soft);white-space:nowrap}
 #mapList svg{width:30px;height:30px;fill:var(--go)}
-#mapFoot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}#mapFoot .act{min-height:52px;font-size:19px;padding:8px}
+#mapFoot{display:grid;margin-top:auto}#mapFoot .act{min-height:52px;font-size:19px;padding:8px}
 .leaflet-container .leaflet-control-attribution{font-size:11px}
 .leaflet-top{top:var(--t)}.leaflet-left{left:var(--l)}
 .pinDot{display:block;width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:#1d7a3a;box-shadow:0 1px 4px #0009}
@@ -746,10 +746,11 @@ h2{font-size:24px;margin-bottom:10px}
  #cap{grid-template-columns:1fr minmax(230px,34%);align-items:center;gap:6px 18px;padding-top:10px;padding-bottom:calc(8px + var(--b))}
  #credit{grid-column:1/-1}
  #cap .big{font-size:34px}
- #drive{display:grid;grid-template-columns:1fr 210px;grid-template-rows:1fr auto;gap:8px 12px}
- #hero,#drive #sign{grid-area:1/1/3/2}#drive #sign{margin-bottom:0}#next{grid-area:1/2;grid-template-columns:1fr;align-content:start;padding:calc(10px + var(--t)) calc(14px + var(--r)) 0 0;overflow:hidden}
- #next img,#next i{height:52px}#next b{font-size:16px;margin:0}#foot{grid-area:2/2;margin-left:0}
- #mapView{flex-direction:row}#mapCap{width:290px;border-top:0;border-left:5px solid var(--white);padding-top:calc(12px + var(--t))}#mapList button{grid-template-columns:34px 1fr;row-gap:0}#mapList svg{grid-row:1/3}#mapList small{grid-column:2}#mapHead{font-size:20px}#mapFoot .act{font-size:16px}#heroName{font-size:30px}#heroCap{padding-top:6px}#heroWhen{display:none}
+ #drive{display:grid;grid-template-columns:1fr 290px;grid-template-rows:auto 1fr auto;gap:8px 0}
+ #driveMap{grid-area:1/1/4/2;margin-bottom:calc(-12px - var(--b));border-bottom:0;border-right:5px solid var(--white)}
+ #hero,#sign{grid-area:1/2;padding-top:calc(10px + var(--t))}#hero{grid-template-columns:84px 1fr}#hero .pic{height:84px}
+ #next{grid-area:2/2;align-content:start;overflow:hidden}#next img,#next i{height:52px}#next b{font-size:16px;margin:0}#foot{grid-area:3/2}
+ #mapView{flex-direction:row}#mapCap{width:290px;border-top:0;border-left:5px solid var(--white);padding-top:calc(12px + var(--t))}#mapList button{grid-template-columns:34px 1fr;row-gap:0}#mapList svg{grid-row:1/3}#mapList small{grid-column:2}#mapHead{font-size:20px}#mapFoot .act{font-size:16px}#heroName{font-size:22px}#heroWhere{font-size:16px}
 }
 </style>
 </head>
@@ -779,16 +780,17 @@ h2{font-size:24px;margin-bottom:10px}
 </div></main>
 
 <main id="drive" class="screen" hidden>
+ <div id="driveMap"></div>
  <div id="sign"><div class="big" id="state">Looking ahead</div><p id="detail" role="status"></p></div>
  <button id="hero" hidden><div class="pic"><img id="heroPic" alt=""><span class="ring"></span></div><div id="heroCap"><span id="heroWhen"></span><div class="big" id="heroName"></div><div id="heroWhere"></div><small id="heroCredit"></small></div></button>
  <div id="next" hidden></div>
- <div id="foot"><button class="act alt" id="mapBtn2">Map</button><button class="act alt" id="stop">Stop</button></div>
+ <div id="foot"><button class="act alt" id="stop">Stop</button></div>
 </main>
 
 <section id="mapView" hidden aria-label="Map around you">
- <div id="map"></div>
+ <div id="mapSlot"><div id="mapBox"><div id="map"></div><button id="mapMe" hidden>Center on me</button></div></div>
  <div id="mapCap"><p id="mapHead" class="big" role="status"></p><div id="mapList"></div>
-  <div id="mapFoot"><button class="act alt" id="mapMe">Center on me</button><button class="act" id="mapClose">Close map</button></div></div>
+  <div id="mapFoot"><button class="act" id="mapClose">Close map</button></div></div>
 </section>
 
 <section id="alert" hidden aria-label="Place coming up">
@@ -1190,8 +1192,8 @@ function drawNext(list){
  $('sign').hidden=!!hero;$('hero').hidden=$('next').hidden=!hero;
  if(!hero)return;
  const hp=pic(hero),hk=hero.id+(hp?.url||'');if($('hero').dataset.id!==hk){$('hero').dataset.id=hk;$('hero').classList.toggle('sky',!!hp?.sky);$('hero').classList.toggle('plain',!hp);
-  if(hp)$('heroPic').src=hp.url;$('heroName').textContent=hero.name;$('heroCredit').textContent=creditOf(hero)}
- $('heroWhen').textContent=heading==null?'Closest to you':'Coming up';$('heroWhere').textContent=`${ONE[hero.cat]} · ${drive(hero)}`;
+  if(hp)$('heroPic').src=hp.sky?hp.small:hp.url;$('heroName').textContent=hero.name;$('heroCredit').textContent=creditOf(hero)}
+ $('heroWhen').innerHTML=arrow(turn(hero));$('heroWhen').append('Closest, '+way(hero));$('heroWhere').textContent=`${ONE[hero.cat]} · ${drive(hero)}`;
  const box=$('next'),rest=upNext.slice(1),key=rest.map(p=>p.id+(pic(p)?.url||'')).join();
  if(box.dataset.key!==key){box.dataset.key=key;box.replaceChildren(...rest.map(p=>{
   const b=document.createElement('button'),m=document.createElement('b'),n=document.createElement('span');
@@ -1240,7 +1242,8 @@ function geoProblem(e){return !window.isSecureContext||location.protocol==='file
 const anyCat=()=>set.cats.length||favs.length?true:(say('Pick at least one kind of place first.'),false);
 /* ---------- map around me ---------- */
 const HALF=.5*MI,SEEN=6*MI;
-let map=null,mapWatch=null,mePin=null,ring=null,pins=null,pinAt=null,pinKey='',follow=true;
+let map=null,mapWatch=null,mePin=null,ring=null,pins=null,pinAt=null,pinKey='',follow=true,zoomed=false,fitting=false;
+const mapOn=()=>map&&(!$('mapView').hidden||!$('drive').hidden);
 const turn=p=>(bearing(here,p)-(heading??0)+360)%360;
 // Which way a place is: left or right of the way you're driving, or a compass direction when you're not moving.
 function way(p){
@@ -1253,9 +1256,10 @@ function around(){
  const out=[];
  for(const x of candidates().map(p=>({p,d:dist(here,p)})).filter(x=>x.d<SEEN).sort((a,b)=>a.d-b.d))if(!out.slice(-40).some(o=>sameSpot(o.p,x.p)))out.push(x);
  return out}
-function fitMe(){follow=true;if(map&&here){const la=HALF/111195*1.08,lo=la/Math.cos(rad(here.lat));map.fitBounds([[here.lat-la,here.lon-lo],[here.lat+la,here.lon+lo]],{animate:false})}}
+function setFollow(on){follow=on;$('mapMe').hidden=on}
+function fitMe(){setFollow(true);zoomed=false;if(map&&here){fitting=true;const la=HALF/111195*1.08,lo=la/Math.cos(rad(here.lat));map.fitBounds([[here.lat-la,here.lon-lo],[here.lat+la,here.lon+lo]],{animate:false});fitting=false}}
 function drawMap(force){
- if($('mapView').hidden||!map)return;
+ if(!mapOn())return;
  if(!here){$('mapHead').textContent='Finding you…';return}
  const at=[here.lat,here.lon];
  const icon=L.divIcon({className:'meIcon',iconSize:[44,44],html:heading==null?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="#1a73e8" stroke="#fff" stroke-width="2.5"/></svg>'
@@ -1282,20 +1286,25 @@ function names(){
   const ok=map.getZoom()>=13&&!used.some(u=>box[0]<u[2]&&box[2]>u[0]&&box[1]<u[3]&&box[3]>u[1]);e.classList.toggle('named',ok);if(ok)used.push(box)})}
 async function openPin(p){
  const head=$('mapHead').textContent;$('mapHead').textContent='Checking the drive…';
- try{await measure([p],speed>3?heading:null);if($('mapView').hidden)return;
+ try{await measure([p],speed>3?heading:null);if(!mapOn())return;
   if(p.road===Infinity){$('mapHead').textContent='No road goes near '+p.name;return}
   $('mapHead').textContent=head;show(p,false,false);if(p.photo===undefined)getPhoto(p).then(()=>{if(showing===p)paint(p)})}
  catch{$('mapHead').textContent='Couldn\'t check the drive. Try again.'}
 }
-function openMap(){
- say('');$('mapView').hidden=false;
+function placeMap(slot){
+ slot.append($('mapBox'));
  if(!map){
-  map=L.map('map',{zoomSnap:.25,zoomControl:true,maxZoom:19});map.setView([27.8,-81.7],7);
+  map=L.map('map',{zoomSnap:.25,maxZoom:19});map.setView([27.8,-81.7],7);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
   map.attributionControl.setPrefix(false);pins=L.layerGroup().addTo(map);
-  map.on('dragstart',()=>{follow=false});map.on('zoomend moveend',names);
+  map.on('dragstart',()=>setFollow(false));map.on('zoomstart',()=>{if(!fitting&&mePin){zoomed=true;$('mapMe').hidden=false}});map.on('zoomend moveend',names);
+  // The map's space changes as the text below it does; keep the half-mile circle in view.
+  new ResizeObserver(()=>{if(!mapOn())return;map.invalidateSize({animate:false});if(!mePin||!here||!follow)return;if(zoomed)map.panTo([here.lat,here.lon],{animate:false});else fitMe()}).observe($('map'));
  }
  map.invalidateSize({animate:false});if(here&&mePin)fitMe();
+}
+function openMap(){
+ say('');$('mapView').hidden=false;placeMap($('mapSlot'));
  if(watch==null&&mapWatch==null){heading=null;anchor=null;
   mapWatch=navigator.geolocation.watchPosition(q=>{onPos(q);mapPlaces()},e=>{if(e.code===1){closeMap();say(geoProblem(e))}else if(!here)$('mapHead').textContent='Still finding you…'},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});stayOn()}
  drawMap(true);
@@ -1303,10 +1312,10 @@ function openMap(){
 // While driving, tick() keeps the places loaded; with only the map open, this does.
 function mapPlaces(){if(here&&!fetching&&(!fetchedAt||dist(fetchedAt,here)>MOVE*MI)&&(SERVERS.some(canAsk)||areas.some(a=>dist(a.c,here)<MOVE*MI)))findPlaces().then(()=>drawMap(true),()=>drawMap())}
 function closeMap(){$('mapView').hidden=true;if(mapWatch!=null){navigator.geolocation.clearWatch(mapWatch);mapWatch=null;if(watch==null){lock?.release().catch(()=>{});lock=null}}}
-$('mapBtn').onclick=$('mapBtn2').onclick=openMap;$('mapClose').onclick=closeMap;$('mapMe').onclick=fitMe;
+$('mapBtn').onclick=openMap;$('mapClose').onclick=closeMap;$('mapMe').onclick=fitMe;
 $('start').onclick=()=>{
  if(!anyCat())return;say('');unlock();stayOn();heading=null;anchor=null;lastAlert=0;hero=null;upNext=[];
- $('setup').hidden=true;$('drive').hidden=false;
+ $('setup').hidden=true;$('drive').hidden=false;placeMap($('driveMap'));drawMap(true);
  watch=navigator.geolocation.watchPosition(onPos,e=>{if(e.code===1){stop();say(geoProblem(e))}},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
  status();
 };
