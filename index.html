@@ -680,7 +680,7 @@ h2{font-size:24px;margin-bottom:10px}
 #lists:not(:empty){margin-bottom:8px}#lists .pick{overflow-wrap:anywhere}
 #listBox{margin-bottom:10px}#listSum{font-size:18px;font-weight:600;padding:12px 0;cursor:pointer}
 #bigsign{flex:1;min-height:0;display:none;align-items:center;justify-content:center;text-align:center;margin:calc(16px + var(--t)) 16px 16px;padding:20px;border:5px solid var(--white);border-radius:28px;overflow:hidden;font-size:clamp(44px,14vmin,110px)}
-#alert.nophoto{background:var(--brown)}#alert.nophoto .pic,#alert.nophoto #name{display:none}#alert.nophoto #bigsign{display:flex}
+#bigsign{display:none!important}#alert.nophoto .pic{display:none}#alert.nophoto #cap{border-top:0}
 #note{font-size:17px;line-height:1.3;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pick{min-height:56px;border:2px solid var(--soft);border-radius:12px;background:none;font-size:19px;font-weight:600;padding:6px}
 .pick[aria-pressed=true]{background:var(--white);color:var(--deep);border-color:var(--white)}
@@ -707,11 +707,15 @@ h2{font-size:24px;margin-bottom:10px}
 #heroCredit{display:block;font-size:11px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #next{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 calc(14px + var(--r)) 0 calc(14px + var(--l))}#next:empty{display:none}
 #next button{min-width:0;border:0;padding:0;background:none;text-align:left}
-#next img,#next i{display:flex;align-items:center;justify-content:center;width:100%;height:76px;object-fit:cover;border-radius:10px;background:var(--deep);font-style:normal;font-size:14px;text-align:center}
+#next img,#next i{display:flex;align-items:center;justify-content:center;width:100%;height:76px;object-fit:cover;border-radius:10px;background:var(--deep);font-style:normal;font-size:14px;text-align:center;gap:4px;padding:0}#next i{flex-direction:column;font-weight:600;color:var(--white);line-height:1.1}
 #next b{display:block;font-size:19px;margin-top:3px}#next span{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #sign{flex:none;padding:0 calc(14px + var(--r)) 0 calc(14px + var(--l));display:grid;gap:4px}
 #sign .big{font-size:30px}#sign p{font-size:18px;color:var(--soft);line-height:1.35}
-#alert{position:fixed;inset:0;background:#000;z-index:5;display:flex;flex-direction:column}
+#alert{position:fixed;inset:auto 0 0 0;max-height:64dvh;overflow:auto;background:var(--brown);z-index:5;display:flex;flex-direction:column;border-top:5px solid var(--white)}
+#alert .pic{flex:none;height:30dvh;background:#000}#alert:not(.nophoto) #cap{border-top:0}
+.hot{outline:4px solid var(--go);outline-offset:4px;border-radius:8px}
+.hotPin{z-index:2000!important}.hotPin .pinDot{outline:5px solid var(--go);width:28px;height:28px;margin:-3px}.hotPin .pinName{display:block}
+#next i svg{width:26px;height:26px;fill:var(--go);flex:none}
 #photo{width:100%;height:100%;display:block;object-fit:cover;border:0}
 #alert.whole #photo{object-fit:contain}
 #cap{flex:none;background:var(--brown);border-top:5px solid var(--white);padding:16px calc(18px + var(--r)) calc(14px + var(--b)) calc(18px + var(--l));display:grid;gap:12px}
@@ -727,6 +731,7 @@ h2{font-size:24px;margin-bottom:10px}
 #mapView{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;background:var(--brown)}
 #mapSlot,#driveMap{flex:1;min-height:0;min-width:0;position:relative}
 #mapBox{position:absolute;inset:0;isolation:isolate}#map{position:absolute;inset:0;background:#dfe5dc;font:inherit}
+#tapHint{position:absolute;z-index:1100;left:50%;bottom:28px;transform:translateX(-50%);width:max-content;max-width:88%;padding:10px 16px;border-radius:22px;background:var(--deep);color:var(--white);font-size:17px;font-weight:600;text-align:center;pointer-events:none}
 #mapMe{position:absolute;z-index:1100;right:calc(10px + var(--r));top:calc(10px + var(--t));min-height:46px;padding:8px 16px;border:0;border-radius:23px;background:#1a73e8;color:#fff;font-size:17px;font-weight:700;box-shadow:0 2px 6px #0007}
 #mapCap{flex:none;border-top:5px solid var(--white);padding:12px calc(14px + var(--r)) calc(12px + var(--b)) calc(14px + var(--l));display:flex;flex-direction:column;gap:8px;background:var(--brown)}
 #mapHead{font-size:24px}
@@ -743,8 +748,7 @@ h2{font-size:24px;margin-bottom:10px}
 .pin.named .pinName{display:block}
 .meIcon svg{width:44px;height:44px;display:block;filter:drop-shadow(0 1px 3px #0009)}
 @media (orientation:landscape) and (max-height:560px){
- #cap{grid-template-columns:1fr minmax(230px,34%);align-items:center;gap:6px 18px;padding-top:10px;padding-bottom:calc(8px + var(--b))}
- #credit{grid-column:1/-1}
+ #alert{inset:0 0 0 auto;width:290px;max-height:none;border-top:0;border-left:5px solid var(--white)}#alert .pic{height:38dvh}#cap{gap:8px;padding:10px 14px}
  #cap .big{font-size:34px}
  #drive{display:grid;grid-template-columns:1fr 290px;grid-template-rows:auto 1fr auto;gap:8px 0}
  #driveMap{grid-area:1/1/4/2;margin-bottom:calc(-12px - var(--b));border-bottom:0;border-right:5px solid var(--white)}
@@ -762,9 +766,9 @@ h2{font-size:24px;margin-bottom:10px}
  <p id="msg" role="status" hidden></p>
  <p class="sub" id="flMsg" role="status" style="margin:0" hidden></p>
  <div class="row">
-  <button class="act" id="start">Start driving</button>
+  <button class="act" id="start">Back to map</button>
   <button class="act alt" id="near">Show the closest one now</button>
-  <button class="act alt" id="mapBtn">Map around me</button>
+  <button class="act alt" id="mapBtn" hidden>Map around me</button>
  </div>
  <section><h2>My Google Maps places</h2><p class="sub" id="listSum" style="margin:0 0 10px" hidden></p>
   <button class="act alt" id="add">Add from Google Maps</button>
@@ -776,7 +780,7 @@ h2{font-size:24px;margin-bottom:10px}
   <button class="act alt" id="gSave">Save and test</button></details></section>
  <section id="savedBox" hidden><h2>Places you were shown</h2><div id="saved"></div>
   <button class="act alt" id="clear" style="margin-top:12px">Clear this list</button></section>
- <p class="sub" style="font-size:14px">Places © OpenStreetMap contributors. Florida parks from the University of Florida GeoPlan Center. Photos from Wikimedia Commons, and USGS. Driving distances from OSRM. Check that a place is open before you go.</p>
+ <p class="sub" style="font-size:14px">Places © OpenStreetMap contributors. Florida parks from the University of Florida GeoPlan Center. Photos from Wikimedia Commons. Driving distances from OSRM. Check that a place is open before you go.</p>
 </div></main>
 
 <main id="drive" class="screen" hidden>
@@ -784,11 +788,11 @@ h2{font-size:24px;margin-bottom:10px}
  <div id="sign"><div class="big" id="state">Looking ahead</div><p id="detail" role="status"></p></div>
  <button id="hero" hidden><div class="pic"><img id="heroPic" alt=""><span class="ring"></span></div><div id="heroCap"><span id="heroWhen"></span><div class="big" id="heroName"></div><div id="heroWhere"></div><small id="heroCredit"></small></div></button>
  <div id="next" hidden></div>
- <div id="foot"><button class="act alt" id="stop">Stop</button></div>
+ <div id="foot"><button class="act alt" id="stop">Menu</button></div>
 </main>
 
 <section id="mapView" hidden aria-label="Map around you">
- <div id="mapSlot"><div id="mapBox"><div id="map"></div><button id="mapMe" hidden>Center on me</button></div></div>
+ <div id="mapSlot"><div id="mapBox"><div id="map"></div><button id="mapMe" hidden>Center on me</button><p id="tapHint" hidden>Tap the screen once to turn on the ding</p></div></div>
  <div id="mapCap"><p id="mapHead" class="big" role="status"></p><div id="mapList"></div>
   <div id="mapFoot"><button class="act" id="mapClose">Close map</button></div></div>
 </section>
@@ -819,7 +823,7 @@ const GAP=120000, SHOW_FOR=60000, LOOK=20, MOVE=10; // miles: how far to look, h
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let set=load('ua-set',{dist:5,cats:Object.keys(CATS),v:3});set.cats=Object.keys(CATS); // everything together, whatever was picked in older versions
-let saved=load('ua-saved',[]);
+let saved=load('ua-saved',[]).map(x=>/nationalmap/.test(x.img||'')?{...x,img:undefined}:x);
 let lists=load('ua-lists',[]).map(l=>({...l,on:true})), favs=[]; // lists: [{name,on,items:[[name,lat,lon,note,url]]}]
 
 /* ---------- settings ---------- */
@@ -1095,15 +1099,6 @@ async function findPhoto(p){
  return c.sort((a,b)=>(a.g.index||0)-(b.g.index||0))[0]?.ph||null;
 }
 const preload=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok();i.onerror=()=>no(Error('photo'));i.src=u});
-// Public-domain aerial photo from the US Geological Survey: covers every place in the US.
-const inUS=p=>(p.lat>24.3&&p.lat<49.5&&p.lon>-125&&p.lon<-66.8)||(p.lat>18.8&&p.lat<22.4&&p.lon>-160.4&&p.lon<-154.7);
-function aerial(p){
- if(!p.named||!inUS(p))return null;
- const span=p.acres?Math.min(3000,Math.max(420,Math.sqrt(p.acres*4047)*1.7)):p.fl!=null?1000:380;
- const R=6378137,x=R*rad(p.lon),y=R*Math.log(Math.tan(Math.PI/4+rad(p.lat)/2)),h=span/2/Math.cos(rad(p.lat));
- const u=n=>`https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=${[x-h,y-h,x+h,y+h].map(v=>v.toFixed(1)).join()}&bboxSR=3857&imageSR=3857&size=${n},${n}&format=jpg&f=image`;
- return{url:u(900),small:u(260),sky:true,credit:'View from above · USGS'}}
-
 /* ---------- real photos from Google (optional, uses the person's own key) ---------- */
 // Google gives 1,000 photos a month free. This stops at 900 so it never reaches the paid part.
 const G_MAX=900,G='https://places.googleapis.com/v1/';
@@ -1142,8 +1137,8 @@ function gSay(t){$('gMsg').textContent=t||(gStop?'Google said: '+gStop:gKey?`On.
 async function getPhoto(p){
  if(p.photo!==undefined||p.busy||(p.wait||0)>Date.now())return p.photo;
  p.busy=true;
- try{const ph=await findPhoto(p);if(ph)await preload(ph.url);p.photo=ph||aerial(p)}
- catch{p.tries=(p.tries||0)+1;p.wait=Date.now()+15000;if(p.tries>1&&p.named||p.tries>3)p.photo=aerial(p)}
+ try{const ph=await findPhoto(p);if(ph)await preload(ph.url);p.photo=ph||null}
+ catch{p.tries=(p.tries||0)+1;p.wait=Date.now()+15000;if(p.tries>1&&p.named||p.tries>3)p.photo=null}
  finally{p.busy=false}
  return p.photo;
 }
@@ -1159,8 +1154,7 @@ function onPos(pos){
  tick();drawMap();
 }
 let hero=null,upNext=[],shownAt=0;
-// The picture to show right now: the found photo, or the view from above while the search is still running.
-const pic=p=>p.photo||(p.photo===undefined?(p.above??=aerial(p)):null);
+const pic=p=>p.photo||null;
 function tick(){
  if(!here||watch==null)return;
  const now=Date.now(),max=set.dist*MI;
@@ -1176,7 +1170,7 @@ function tick(){
   if(n){working=true;getPhoto(n.p).finally(()=>{if(showing===n.p)paint(n.p);return 0}).finally(()=>setTimeout(()=>{working=false;tick()},250))}}
  if(!showing&&heading!=null&&now-lastAlert>GAP){
   const ok=list.filter(x=>!x.p.seen&&(x.p.photo!==undefined||x.p.named)&&x.p.road<=max&&odo-x.p.roadAt<step()*2&&x.p.road>Math.max(150,speed*12)).sort((a,b)=>a.p.road-b.p.road);
-  if(ok.length)show(ok[0].p,true);
+  if(ok.length)ding(ok[0].p);
  }
  drawNext(list);status(list.length);
 }
@@ -1193,13 +1187,14 @@ function drawNext(list){
  if(!hero)return;
  const hp=pic(hero),hk=hero.id+(hp?.url||'');if($('hero').dataset.id!==hk){$('hero').dataset.id=hk;$('hero').classList.toggle('sky',!!hp?.sky);$('hero').classList.toggle('plain',!hp);
   if(hp)$('heroPic').src=hp.sky?hp.small:hp.url;$('heroName').textContent=hero.name;$('heroCredit').textContent=creditOf(hero)}
- $('heroWhen').innerHTML=arrow(turn(hero));$('heroWhen').append('Closest, '+way(hero));$('heroWhere').textContent=`${ONE[hero.cat]} · ${drive(hero)}`;
+ $('hero').classList.toggle('hot',hero===hot);$('heroWhen').innerHTML=arrow(turn(hero));$('heroWhen').append('Closest, '+way(hero));$('heroWhere').textContent=`${ONE[hero.cat]} · ${drive(hero)}`;
  const box=$('next'),rest=upNext.slice(1),key=rest.map(p=>p.id+(pic(p)?.url||'')).join();
  if(box.dataset.key!==key){box.dataset.key=key;box.replaceChildren(...rest.map(p=>{
   const b=document.createElement('button'),m=document.createElement('b'),n=document.createElement('span');
-  if(pic(p)){const i=new Image();i.src=pic(p).small||pic(p).url;i.alt='';b.append(i)}else{const i=document.createElement('i');i.textContent=ONE[p.cat];b.append(i)}
-  n.textContent=p.name;b.append(m,n);b.onclick=()=>show(p,false,false);return b}))}
- rest.forEach((p,i)=>{box.children[i].querySelector('b').textContent=miles(p.road).replace(/ miles?$/,' mi')});
+  if(pic(p)){const i=new Image();i.src=pic(p).small||pic(p).url;i.alt='';b.append(i)}else{const i=document.createElement('i');b.append(i)}
+  n.textContent=p.name;b.append(m,n);b.onclick=()=>show(p);return b}))}
+ rest.forEach((p,i)=>{const w=box.children[i].querySelector('i');if(w){w.innerHTML=arrow(turn(p));w.append(way(p))}
+  box.children[i].classList.toggle('hot',p===hot);box.children[i].querySelector('b').textContent=miles(p.road).replace(/ miles?$/,' mi')});
 }
 const creditOf=p=>{const c=pic(p);return c?(c.near?'Photo taken nearby · ':'')+c.credit:''};
 function status(n=0){
@@ -1215,18 +1210,23 @@ function paint(p){const c=pic(p);
  if(c)$('photo').src=c.url;else $('photo').removeAttribute('src');$('credit').textContent=creditOf(p)}
 $('photo').onerror=()=>{if(showing){$('alert').classList.add('nophoto');$('alert').classList.remove('sky')}};
 $('heroPic').onerror=()=>{$('hero').classList.add('plain');$('hero').classList.remove('sky')};
-function show(p,live,mark=true){
- showing=p;shownAt=Date.now();if(mark)p.seen=true;
- if(mark)for(const o of candidates())if(o!==p&&sameSpot(p,o))o.seen=true;
+let hot=null,hotT=0;
+function remember(p){saved=[{name:p.name,cat:p.cat,lat:p.lat,lon:p.lon,url:p.url,img:p.photo?.url},...saved.filter(s=>s.name!==p.name)].slice(0,40);store('ua-saved',saved);drawSaved()}
+function ding(p){
+ p.seen=true;for(const o of candidates())if(o!==p&&sameSpot(p,o))o.seen=true;
+ lastAlert=Date.now();chime();remember(p);hot=p;clearTimeout(hotT);hotT=setTimeout(()=>{hot=null;tick();heat()},20000);heat();
+}
+function show(p){
+ showing=p;shownAt=Date.now();
  upgrade(p);paint(p);$('bigsign').textContent=p.name;$('note').textContent=p.note||'';
  p.low=p.road;
  $('photo').alt=p.name;$('name').textContent=p.name;
  
  $('go').href=mapLink(p);$('go').textContent=p.url?'Photos & directions':'Directions';$('see').hidden=!!p.url;$('see').href=`https://www.google.com/maps/search/${enc(plainName(p))}/@${p.lat},${p.lon},16z`;place();$('alert').classList.remove('whole');$('alert').hidden=false;
- saved=[{name:p.name,cat:p.cat,lat:p.lat,lon:p.lon,url:p.url,img:p.photo?.google?undefined:p.photo?.small||p.photo?.url},...saved.filter(s=>s.name!==p.name)].slice(0,40);store('ua-saved',saved);drawSaved();
- if(live){lastAlert=Date.now();chime()}
+ remember(p);drawMap(true);focusPlace(p);
 }
-function hide(){$('alert').hidden=true;$('alert').classList.remove('browse');showing=null;browse=null}
+function hide(){const was=showing,far=!!browse;$('alert').hidden=true;$('alert').classList.remove('browse');showing=null;browse=null;
+ if(was&&mapOn()){fitMe();drawMap(true)}if(far&&watch==null)closeMap()}
 
 /* ---------- sound and screen ---------- */
 function unlock(){try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();}catch{}}
@@ -1270,10 +1270,11 @@ function drawMap(force){
  const all=around();
  const key=all.length+(all[0]?.p.id||'');
  if(force||!pinAt||dist(pinAt,here)>150||key!==pinKey){pinAt=here;pinKey=key;pins.clearLayers();
-  all.slice(0,250).forEach(({p},i)=>{const e=document.createElement('div'),d=document.createElement('span'),n=document.createElement('span');
+  const some=all.slice(0,250);if(showing&&!some.some(x=>x.p===showing))some.push({p:showing});
+  some.forEach(({p},i)=>{const e=document.createElement('div'),d=document.createElement('span'),n=document.createElement('span');
    d.className='pinDot'+(p.cat==='fav'?' fav':['park','local','hike'].includes(p.cat)?'':' other');n.className='pinName';n.textContent=p.name;e.append(d,n);
-   L.marker([p.lat,p.lon],{icon:L.divIcon({className:'pin',iconSize:[22,22],html:e}),title:p.name,zIndexOffset:-i}).on('click',()=>openPin(p)).addTo(pins)});
-  names()}
+   L.marker([p.lat,p.lon],{icon:L.divIcon({className:'pin',iconSize:[22,22],html:e}),title:p.name,zIndexOffset:-i}).on('click',()=>openPin(p)).addTo(pins).place=p});
+  heat();names()}
  const near=all.filter(x=>x.d<=HALF),rows=(near.length?near:all).slice(0,3);
  $('mapHead').textContent=near.length?`${near.length} place${near.length===1?'':'s'} within half a mile`:all.length?'Nothing within half a mile. Closest:':fetching||flLoading?'Loading places…':'No places close by';
  $('mapList').replaceChildren(...rows.map(({p,d})=>{const b=document.createElement('button'),n=document.createElement('span'),m=document.createElement('small');
@@ -1284,11 +1285,18 @@ function names(){
  if(!map||!pins)return;const used=[];
  pins.eachLayer(m=>{const e=m.getElement();if(!e)return;const q=map.latLngToContainerPoint(m.getLatLng()),w=Math.min(130,m.options.title.length*8)+34,h=m.options.title.length>16?36:22,box=[q.x-12,q.y-12,q.x+w,q.y-12+h];
   const ok=map.getZoom()>=13&&!used.some(u=>box[0]<u[2]&&box[2]>u[0]&&box[1]<u[3]&&box[3]>u[1]);e.classList.toggle('named',ok);if(ok)used.push(box)})}
+function heat(){pins?.eachLayer(m=>m.getElement()?.classList.toggle('hotPin',m.place===(showing||hot)))}
+// Shows you and the place together, in the part of the map that isn't behind the details.
+function focusPlace(p){
+ if(!mapOn()||!here)return;
+ const a=$('map').getBoundingClientRect(),b=$('alert').getBoundingClientRect(),under=b.left<=a.left+5?Math.max(0,a.bottom-b.top):0;
+ setFollow(false);$('mapMe').hidden=true;fitting=true;
+ map.fitBounds([[here.lat,here.lon],[p.lat,p.lon]],{animate:false,maxZoom:16,paddingTopLeft:[55,50],paddingBottomRight:[70,under+35]});fitting=false}
 async function openPin(p){
  const head=$('mapHead').textContent;$('mapHead').textContent='Checking the drive…';
  try{await measure([p],speed>3?heading:null);if(!mapOn())return;
   if(p.road===Infinity){$('mapHead').textContent='No road goes near '+p.name;return}
-  $('mapHead').textContent=head;show(p,false,false);if(p.photo===undefined)getPhoto(p).then(()=>{if(showing===p)paint(p)})}
+  $('mapHead').textContent=head;show(p);if(p.photo===undefined)getPhoto(p).then(()=>{if(showing===p)paint(p)})}
  catch{$('mapHead').textContent='Couldn\'t check the drive. Try again.'}
 }
 function placeMap(slot){
@@ -1314,13 +1322,13 @@ function mapPlaces(){if(here&&!fetching&&(!fetchedAt||dist(fetchedAt,here)>MOVE*
 function closeMap(){$('mapView').hidden=true;if(mapWatch!=null){navigator.geolocation.clearWatch(mapWatch);mapWatch=null;if(watch==null){lock?.release().catch(()=>{});lock=null}}}
 $('mapBtn').onclick=openMap;$('mapClose').onclick=closeMap;$('mapMe').onclick=fitMe;
 $('start').onclick=()=>{
- if(!anyCat())return;say('');unlock();stayOn();heading=null;anchor=null;lastAlert=0;hero=null;upNext=[];
+ if(watch!=null)return;say('');unlock();stayOn();heading=null;anchor=null;lastAlert=0;hero=null;upNext=[];
  $('setup').hidden=true;$('drive').hidden=false;placeMap($('driveMap'));drawMap(true);
  watch=navigator.geolocation.watchPosition(onPos,e=>{if(e.code===1){stop();say(geoProblem(e))}},{enableHighAccuracy:true,maximumAge:2000,timeout:30000});
  status();
 };
 function stop(){if(watch!=null)navigator.geolocation.clearWatch(watch);watch=null;lock?.release().catch(()=>{});lock=null;hide();$('drive').hidden=true;$('setup').hidden=false}
-$('hero').onclick=()=>{if(hero)show(hero,false,false)};
+$('hero').onclick=()=>{if(hero)show(hero)};
 $('gSave').onclick=async()=>{
  gKey=$('gKey').value.trim();store('ua-gkey',gKey);gStop='';$('gKey').value='';for(const p of[...favs,...florida,...places.values()])p.gTried=false;
  if(!gKey){gSay();return}
@@ -1349,7 +1357,8 @@ async function pickClosest(b){
 // Gets the following place ready ahead of time, so Next feels instant.
 function nextClosest(){const b=browse,go=b.soon||pickClosest(b);b.soon=null;return go}
 function showBrowse(p){
- show(p,false,false);$('alert').classList.add('browse');$('next1').disabled=false;$('next1').textContent='Next';
+ if($('mapView').hidden)openMap();
+ show(p);$('alert').classList.add('browse');focusPlace(p);$('next1').disabled=false;$('next1').textContent='Next';
  const b=browse;b.soon=pickClosest(b);b.soon.catch(()=>{if(b.soon)b.soon=null});
 }
 $('next1').onclick=async()=>{
@@ -1375,6 +1384,12 @@ $('near').onclick=async()=>{
 };
 window.addEventListener('storage',()=>{waits=load('ua-waits',{})});
 useFavs();drawSettings();drawLists();drawSaved();loadFlorida();gSay();
+// Opens straight onto the live map. Phones only allow sound after a touch, so the first one switches the ding on.
+$('start').click();
+const soundOn=()=>audio?.state==='running';
+function firstTouch(){unlock();if(watch!=null)stayOn();setTimeout(()=>{if(soundOn()){$('tapHint').hidden=true;for(const e of['click','touchend'])document.removeEventListener(e,firstTouch,true)}},300)}
+for(const e of['click','touchend'])document.addEventListener(e,firstTouch,true);
+setTimeout(()=>{$('tapHint').hidden=soundOn()},800);
 </script>
 </body>
 </html>
